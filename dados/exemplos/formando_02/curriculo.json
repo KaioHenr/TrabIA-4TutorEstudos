@@ -1,0 +1,14 @@
+{
+  "formando_id": "formando_02",
+  "nome": "Bruno Fictício Lima",
+  "formacao": ["Bacharelado em Sistemas de Informação (concluído)"],
+  "habilidades": ["JavaScript", "React", "Node.js", "Git"],
+  "experiencias": [
+    {
+      "titulo": "Desenvolvedor front-end (projeto de extensão)",
+      "organizacao": "Laboratório fictício da faculdade",
+      "descricao": "Telas em React para um sistema de agendamento."
+    }
+  ],
+  "projetos": ["Lista de tarefas em React com armazenamento local"]
+}
