@@ -1,0 +1,21 @@
+﻿Grupo 4 - Commit 1 de 5 (Heitor)
+==========================================
+
+Sua parte: feat: núcleo do tutor de estudos (Time Agno, rotas do contrato, CLI e sandbox)
+Arquivos: veja a pasta "arquivos".
+Este commit também remove o código antigo (lista em remover.txt).
+
+Só comece depois que Samiya avisar no grupo que fez o push.
+
+1. Extraia este .zip (botão direito > Extrair tudo).
+2. Windows: dê dois cliques em FAZER_COMMIT.bat
+   Mac/Linux: abra o terminal na pasta e rode:  bash fazer_commit.sh
+3. Digite seu nome de usuário e seu e-mail do GitHub quando ele pedir.
+4. Se abrir uma janela de login do GitHub, entre com a sua conta.
+   (O Kaio precisa ter te adicionado como colaborador do repositório.)
+5. Quando aparecer "PRONTO!", avise no grupo. Agora é a vez de Samiya.
+
+O script faz sozinho: baixa o repositório (que já traz as partes anteriores),
+copia os seus arquivos, faz o commit com a mensagem certa e envia (push).
+
+Precisa ter o Git instalado: https://git-scm.com

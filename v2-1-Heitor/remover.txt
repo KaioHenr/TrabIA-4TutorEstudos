@@ -1,0 +1,5 @@
+tutor_estudos
+dados
+requirements.txt
+.env.example
+validar.py
