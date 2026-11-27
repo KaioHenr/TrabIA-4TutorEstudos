@@ -1,0 +1,72 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "tutor_estudos",
+    "gerado_em": "2026-11-26T21:52:00.909926-03:00",
+    "id_formando": "f03"
+  },
+  "sessoes": [
+    {
+      "data": "2026-11-26T21:52:00.909873-03:00",
+      "topico": "Diagnóstico inicial e levantamento de lacunas",
+      "resumo_explicacao": "Tutor se apresentou, listou lacunas, questionou disponibilidade semanal e pediu duas perguntas rápidas para diagnosticar nível atual.",
+      "exercicios": [],
+      "desempenho": 0.0
+    },
+    {
+      "data": "2026-11-26T21:52:00.909873-03:00",
+      "topico": "Aula introdutória de Git: commit, push e branches",
+      "resumo_explicacao": "Tutor abordou conceitos de commit, push e branches, discutindo diferenças entre git commit e git push e como criar e trocar de branch.",
+      "exercicios": [
+        {
+          "enunciado": "Qual a diferença entre git commit e git push?",
+          "tipo": "discursiva",
+          "resposta_formando": "O commit grava as mudanças no repositório local; o push envia os commits locais para o repositório remoto.",
+          "correto": true,
+          "feedback": "Correto! git commit salva as alterações localmente e git push envia essas alterações para o remoto."
+        },
+        {
+          "enunciado": "Qual comando cria um ramo e já muda para ele? (a) git branch novo (b) git switch -c novo (c) git merge novo",
+          "tipo": "objetiva",
+          "resposta_formando": "(a)",
+          "correto": false,
+          "feedback": "Incorreto. O comando correto é (b) git switch -c novo ou git checkout -b novo, que cria e muda de branch em uma única operação."
+        }
+      ],
+      "desempenho": 0.5
+    },
+    {
+      "data": "2026-11-26T21:52:00.909873-03:00",
+      "topico": "Aula introdutória de Kubernetes",
+      "resumo_explicacao": "Tutor apresentou conceitos básicos de Kubernetes, como Pods, Nodes e Controllers. Nenhum exercício foi realizado nesta sessão.",
+      "exercicios": [],
+      "desempenho": 0.0
+    },
+    {
+      "data": "2026-11-26T21:52:00.909873-03:00",
+      "topico": "Exercício sobre definição de Pod no Kubernetes",
+      "resumo_explicacao": "Tutor pediu ao usuário que descrevesse o que é um Pod.",
+      "exercicios": [
+        {
+          "enunciado": "O que é um Pod no Kubernetes?",
+          "tipo": "discursiva",
+          "resposta_formando": "É a menor unidade implantável do Kubernetes, que agrupa um ou mais contêineres que compartilham rede e armazenamento.",
+          "correto": true,
+          "feedback": "Correto! Um Pod é a menor unidade que pode ser implantada no Kubernetes e pode conter um ou mais contêineres."
+        }
+      ],
+      "desempenho": 1.0
+    }
+  ],
+  "habilidades_adquiridas": [
+    {
+      "nome": "Git",
+      "categoria": "tecnica",
+      "nivel": "basico",
+      "evidencias": [
+        "Resposta correta ao exercício 'Qual a diferença entre git commit e git push?'"
+      ]
+    }
+  ],
+  "ajustes_plano": []
+}

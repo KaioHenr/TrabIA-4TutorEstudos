@@ -2,45 +2,73 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-11-25T14:59:16.731004-03:00",
+    "gerado_em": "2026-11-26T21:22:13.137754-03:00",
     "id_formando": "f01"
   },
-  "horas_semanais": 37.0,
-  "data_inicio": "2026-11-25",
-  "data_prevista_conclusao": "2026-12-02",
+  "horas_semanais": 6.0,
+  "data_inicio": "2026-11-26",
+  "data_prevista_conclusao": "2026-12-19",
   "topicos": [
     {
       "ordem": 1,
-      "habilidade": "SQL",
-      "titulo": "Conceitos de SQL",
-      "objetivos": [],
+      "habilidade": "Power BI",
+      "titulo": "Modelagem Dimensional no Power BI",
+      "objetivos": [
+        "Compreender os conceitos de tabela fato, tabela dimensão e granularidade",
+        "Definir e implementar um modelo estrela para um caso de negócio (ex.: indicadores de matrícula)",
+        "Configurar relacionamentos corretos entre tabelas no Power BI"
+      ],
       "prerequisitos": [],
-      "horas_estimadas": 10.0,
-      "atividades": [],
-      "projeto_pratico": null,
-      "situacao": "pendente"
+      "horas_estimadas": 8.0,
+      "atividades": [
+        "Assistir aula introdutória sobre modelagem dimensional",
+        "Estudar artigo sobre boas práticas de modelagem no Power BI",
+        "Praticar criando modelo dimensional usando dataset de matrículas fornecido",
+        "Revisar exercício de definição de tabela fato já corrigido"
+      ],
+      "projeto_pratico": "Desenvolver um dashboard de indicadores de matrícula utilizando modelagem dimensional (tabelas fato e dimensão) no Power BI",
+      "situacao": "em_andamento"
     },
     {
       "ordem": 2,
       "habilidade": "Power BI",
-      "titulo": "Introdução ao Power BI",
-      "objetivos": [],
-      "prerequisitos": [],
-      "horas_estimadas": 12.0,
-      "atividades": [],
+      "titulo": "Métricas e DAX no Power BI",
+      "objetivos": [
+        "Entender a sintaxe básica do DAX",
+        "Criar medidas comuns como ticket médio, total de vendas, contagem de pedidos",
+        "Aplicar funções de filtro e cálculo avançado"
+      ],
+      "prerequisitos": [
+        "Modelagem Dimensional no Power BI"
+      ],
+      "horas_estimadas": 6.0,
+      "atividades": [
+        "Revisar a medida DAX de ticket médio corrigida",
+        "Resolver exercícios de DAX propostos",
+        "Implementar medidas no relatório criado no tópico anterior"
+      ],
       "projeto_pratico": null,
       "situacao": "pendente"
     },
     {
       "ordem": 3,
-      "habilidade": "Python",
-      "titulo": "Básico de Python",
-      "objetivos": [],
+      "habilidade": "Apache Airflow",
+      "titulo": "Introdução ao Apache Airflow",
+      "objetivos": [
+        "Entender o que é uma DAG e sua estrutura",
+        "Instalar e configurar o Airflow localmente",
+        "Criar uma DAG simples com duas tarefas de exemplo"
+      ],
       "prerequisitos": [],
-      "horas_estimadas": 15.0,
-      "atividades": [],
+      "horas_estimadas": 5.0,
+      "atividades": [
+        "Assistir vídeo de introdução ao Airflow",
+        "Ler documentação oficial sobre DAGs",
+        "Escrever e testar uma DAG de exemplo no ambiente local",
+        "Corrigir exercício sobre definição de DAG já realizado"
+      ],
       "projeto_pratico": null,
-      "situacao": "pendente"
+      "situacao": "em_andamento"
     }
   ]
 }

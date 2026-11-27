@@ -2,47 +2,91 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-11-25T14:59:45.698928-03:00",
+    "gerado_em": "2026-11-26T21:22:47.787844-03:00",
     "id_formando": "f01"
   },
   "sessoes": [
     {
-      "data": "2023-03-01T10:00:00Z",
-      "topico": "Introdução ao SQL",
-      "resumo_explicacao": "Aprenda sobre a linguagem de consultas SQL e como usêl-a para acessar e manipular dados em bancos de dados.",
+      "data": "2026-11-26T21:22:47.787766-03:00",
+      "topico": "Modelagem dimensional no Power BI",
+      "resumo_explicacao": "Introdução ao modelo dimensional, conceitos de tabelas fato e dimensão, e estudo da cardinalidade entre fato e dimensão.",
       "exercicios": [
         {
-          "enunciado": "Aqui está a consulta que você precisa criar:\n\n`SELECT nome FROM usuarios WHERE idade > 20;`\n\n**O que você precisa fazer:**\n\n1. Copie a consulta acima.\n2. Substitua o nome da tabela de usuários por um nome que você escolher.\n3. Execute a consulta no seu banco de dados.\n\n**Dicas:**\n\n* Certifique-se de que você está copiando a consulta corretamente.\n* Certifique-se de que você está substituindo o nome da tabela de usuários por um nome que você escolher.\n* Se você tiver alguma dúvida, nêt hesite em perguntar.",
-          "tipo": "codigo",
-          "resposta_formando": null,
-          "correto": null,
-          "feedback": null
+          "enunciado": "O que é uma tabela fato num modelo dimensional?",
+          "tipo": "discursiva",
+          "resposta_formando": "É a tabela que registra os eventos do negócio, como vendas, com medidas numéricas e chaves para as dimensões.",
+          "correto": true,
+          "feedback": "Resposta correta. A tabela fato realmente armazena os eventos de negócio com métricas quantitativas e chaves que referenciam as dimensões."
         },
         {
-          "enunciado": "Agora que você aprendeu sobre SQL, vamos aprender sobre Power BI. Power BI é uma ferramenta de análise de dados que ajuda a criar relatórios e visualizar dados de forma interativa.\n\n**Exercício prático:**\n\nVamos criar um relatório simples em Power BI. Vamos escolher um conjunto de dados que você já conhece.\n\n**Dados:**\n\nVamos usar os dados da tabela de usuãrios que criamos anteriormente.\n\n**Exemplo:**\n\n```\n+----+----------+-----------+----------+\n| id | nome     | email     | idade    |\n+----+----------+-----------+----------+\n| 1  | João     | joao@gmail | 25       |\n| 2  | Maria    | maria@gmail| 30       |\n| 3  | Pedro    | pedro@gmail| 35       |\n| 4  | João     | joao2@gmail| 20       |\n| 5  | Maria    | maria2@gmail| 40       |\n+----+----------+-----------+----------+\n```\n\n**Tarefa:**\n\n1. Abra Power BI e crie um novo relatório.\n2. Selecione a tabela de usuãrios como a fonte de dados.\n3. Crie um gráfico que mostre a idade média dos usuários.\n4. Adicione um filtro para mostrar apenas os usuários com mais de 20 anos de idade.\n\n**Dicas:**\n\n* Certifique-se de que você estç selecionando a tabela de usuãrios corretamente.\n* Certifique-se de que você estç criando o gráfico corretamente.\n* Certifique-se de que você estç adicionando o filtro corretamente.\n\nQual é sua opinição sobre esse exercício?",
-          "tipo": "discursiva",
-          "resposta_formando": null,
-          "correto": null,
-          "feedback": null
-        },
-        {
-          "enunciado": "Vamos criar um relatório que mostre a idade média dos usuários, o número de usuários com mais de 20 anos de idade e o número de usuários com menos de 20 anos de idade.\n\n**Tarefa:**\n\n1. Abra o relatório que você criou anteriormente.\n2. Clique no botão \"Filtro\" no topo da janela.\n3. No painel de filtro, clique no botão \"+\" e selecione \"Criterio\".\n4. No painel de critérios, selecione \"Idade\" e \"Maior que 20\".\n5. Clique no botão \"Filtro\" novamente e selecione \"Maior que 10\".\n6. Clique no botão \"Aplicar\" para adicionar os critérios ao filtro.\n7. Clique no botão \"Gráfico\" no topo da janela.\n8. No painel de gráficos, clique no botão \"+\" e selecione \"Gráfico de barras\".\n9. Arraste e solte os dados da tabela de usuários para o gráfico de barras.\n10. Clique no botão \"Aplicar\" para criar o gráfico.\n\n**Dicas:**\n\n* Certifique-se de que você estç selecionando os critérios corretamente.\n* Certifique-se de que você estç criando o gráfico corretamente.\n* Certifique-se de que você estç aplicando os critérios ao gráfico corretamente.\n\nQual é sua opinição sobre esse exercício?",
-          "tipo": "discursiva",
-          "resposta_formando": null,
-          "correto": null,
-          "feedback": null
-        },
-        {
-          "enunciado": "Você tem certeza de que quer sair dessa aula de Power BI?\n\nSe você está pronto para continuar com outras aulas, eu posso concluir essa sessão e começar uma nova.\n\nSe você precisa de mais tempo ou precisa de alguma ajuda adicional, basta me dizer!\n\n**Conclusão da sessão:**\n\nEssa foi a última aula desta sessão. Espero que você tenha aprendido algo novo e útil sobre Power BI.\n\nSe você precisa de mais informações ou precisa de alguma ajuda adicional, basta me dizer! Estou aqui para ajudar.\n\n**Fim da sessão**,",
-          "tipo": "discursiva",
-          "resposta_formando": null,
-          "correto": null,
-          "feedback": null
+          "enunciado": "Qual a cardinalidade entre as tabelas Produto (dimensão) e Vendas (fato)? (a) um para um (b) um para muitos (c) muitos para muitos",
+          "tipo": "objetiva",
+          "resposta_formando": "(c)",
+          "correto": false,
+          "feedback": "Resposta incorreta. A cardinalidade correta é (b) um para muitos: cada produto pode aparecer em várias linhas de vendas, mas cada linha de venda referencia apenas um produto."
         }
       ],
-      "desempenho": 0.0
+      "desempenho": 0.5
+    },
+    {
+      "data": "2026-11-26T21:22:47.787766-03:00",
+      "topico": "Medidas DAX no Power BI",
+      "resumo_explicacao": "Apresentação de funções DAX para criação de métricas, foco na medida de ticket médio.",
+      "exercicios": [
+        {
+          "enunciado": "Escreva uma medida DAX para o ticket médio, dividindo o faturamento (soma de Vendas[Valor]) pelo número de pedidos distintos (Vendas[IdPedido]).",
+          "tipo": "codigo",
+          "resposta_formando": "Ticket Médio = DIVIDE(SUM(Vendas[Valor]), DISTINCTCOUNT(Vendas[IdPedido]))",
+          "correto": true,
+          "feedback": "Medida correta. A função DIVIDE garante tratamento de divisão por zero e a combinação de SUM e DISTINCTCOUNT está adequada."
+        }
+      ],
+      "desempenho": 1.0
+    },
+    {
+      "data": "2026-11-26T21:22:47.787766-03:00",
+      "topico": "Introdução ao Apache Airflow",
+      "resumo_explicacao": "Conceitos básicos do Airflow, arquitetura e componentes principais.",
+      "exercicios": [
+        {
+          "enunciado": "O que é uma DAG no Airflow?",
+          "tipo": "discursiva",
+          "resposta_formando": "É um grafo acíclico dirigido que define as tarefas de um fluxo e as dependências entre elas, com o agendamento de execução.",
+          "correto": true,
+          "feedback": "Resposta correta. Uma DAG (Directed Acyclic Graph) representa o conjunto de tarefas e suas dependências, permitindo o agendamento no Airflow."
+        }
+      ],
+      "desempenho": 1.0
     }
   ],
-  "habilidades_adquiridas": [],
-  "ajustes_plano": []
+  "habilidades_adquiridas": [
+    {
+      "nome": "Modelagem dimensional",
+      "categoria": "tecnica",
+      "nivel": "basico",
+      "evidencias": [
+        "Exercício 1 – definição correta de tabela fato"
+      ]
+    },
+    {
+      "nome": "DAX - medida de ticket médio",
+      "categoria": "tecnica",
+      "nivel": "basico",
+      "evidencias": [
+        "Exercício 3 – medida DAX implementada corretamente"
+      ]
+    },
+    {
+      "nome": "Conceitos de DAG no Apache Airflow",
+      "categoria": "tecnica",
+      "nivel": "basico",
+      "evidencias": [
+        "Exercício 4 – definição correta de DAG"
+      ]
+    }
+  ],
+  "ajustes_plano": [
+    "Revisão da seção de cardinalidade entre tabelas fato e dimensão, adicionando explicação detalhada e exercício extra.",
+    "Inserido módulo introdutório de Apache Airflow no plano de estudos."
+  ]
 }

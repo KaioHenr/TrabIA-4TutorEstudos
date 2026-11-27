@@ -145,29 +145,47 @@
       "formando": "f01",
       "verificador_ok": true,
       "cobre_todas_alta": true,
-      "somente_lacunas": false,
+      "somente_lacunas": true,
       "prerequisitos_ok": true,
       "respeita_disponibilidade": true,
-      "topicos_fora_das_lacunas": [
-        "Python",
-        "SQL"
-      ],
-      "sessoes": 1,
-      "ajustes_plano": 0
+      "topicos_fora_das_lacunas": [],
+      "sessoes": 3,
+      "ajustes_plano": 2
     },
     {
       "formando": "f02",
-      "situacao": "sem saídas"
+      "verificador_ok": true,
+      "cobre_todas_alta": true,
+      "somente_lacunas": true,
+      "prerequisitos_ok": true,
+      "respeita_disponibilidade": true,
+      "topicos_fora_das_lacunas": [],
+      "sessoes": 3,
+      "ajustes_plano": 0
     },
     {
       "formando": "f03",
-      "situacao": "sem saídas"
+      "verificador_ok": true,
+      "cobre_todas_alta": true,
+      "somente_lacunas": true,
+      "prerequisitos_ok": true,
+      "respeita_disponibilidade": true,
+      "topicos_fora_das_lacunas": [],
+      "sessoes": 4,
+      "ajustes_plano": 0
     }
   ],
   "adaptacao": [
     {
       "id": "A01",
       "formando": "f01",
+      "esperado": true,
+      "obtido": true,
+      "acertou": true
+    },
+    {
+      "id": "A02",
+      "formando": "f03",
       "esperado": true,
       "obtido": false,
       "acertou": false

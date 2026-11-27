@@ -1,12 +1,14 @@
 """Lógica completa do Módulo 4: Time Agno (Planejador, Professor, Avaliador) e extração verificada."""
 
 import json
+import os
 import uuid
 from typing import Callable, Optional, TypeVar, Union
 
 from agno.agent import Agent
 from agno.db.sqlite import SqliteDb
 from agno.models.base import Model
+from agno.run.base import RunStatus
 from agno.team import Team
 from pydantic import ValidationError
 
@@ -30,7 +32,7 @@ ID_AGENTE_AVALIADOR = "tutor-avaliador"
 
 REGRAS_GERAIS = [
     "Responda sempre em português do Brasil, com clareza e rigor técnico.",
-    "Use apenas as lacunas e o currículo presentes no estado da sessão; nunca atribua ao formando conhecimentos, experiências ou resultados que ele não demonstrou.",
+    "Use apenas as lacunas e o currículo do contexto do formando; nunca atribua ao formando conhecimentos, experiências ou resultados que ele não demonstrou.",
     "Uma habilidade só pode ser considerada adquirida quando houver evidência concreta registrada (exercícios corrigidos corretamente ou projeto concluído).",
     "Se não tiver certeza sobre algum detalhe técnico, diga explicitamente ao formando em vez de inventar.",
 ]
@@ -48,13 +50,63 @@ class SessaoInexistente(KeyError):
     pass
 
 
+class ErroModelo(RuntimeError):
+    """O provedor do modelo devolveu erro (modelo inexistente, chave inválida, limite esgotado...)."""
+
+
+def _checar(saida):
+    """Interrompe em vez de tratar a mensagem de erro do provedor como se fosse resposta do tutor."""
+    status = getattr(saida, "status", None)
+    if status == RunStatus.error:
+        raise ErroModelo(str(saida.content))
+    if status == RunStatus.cancelled:
+        raise ErroModelo("execução cancelada antes de o modelo responder")
+    return saida
+
+
+# Provedores gratuitos limitam os tokens por minuto (o Groq gratuito aceita 8000 por minuto, somando
+# entrada e resposta). Por isso o modelo recebe um resumo do formando, e não os documentos inteiros,
+# e a conversa enviada aos extratores é encurtada.
+MAX_TOKENS_RESPOSTA = int(os.getenv("MAX_TOKENS_RESPOSTA", "2500"))
+LIMITE_CARACTERES_MENSAGEM = 500
+
+
+def _resumo(lacunas: Lacunas, curriculo: Curriculo) -> str:
+    """Resumo compacto do formando (poucas centenas de tokens), com os nomes exatos das lacunas."""
+    cv = curriculo
+    linhas = [f"Formando {cv.cabecalho.id_formando} ({cv.dados_pessoais.nome})."]
+    if cv.objetivo:
+        linhas.append(f"Objetivo: {cv.objetivo}")
+    linhas.append("Lacunas (habilidade | nível atual -> necessário | prioridade | obrigatória):")
+    for l in lacunas.itens:
+        linhas.append(f"- {l.habilidade} | {l.nivel_atual} -> {l.nivel_necessario} | {l.prioridade} | {'sim' if l.obrigatoria else 'não'}")
+    if cv.habilidades:
+        linhas.append("Habilidades no currículo: " + "; ".join(f"{h.nome} ({h.nivel})" for h in cv.habilidades))
+    if cv.experiencias:
+        linhas.append("Experiências: " + "; ".join(f"{e.cargo} em {e.organizacao}" for e in cv.experiencias))
+    if cv.projetos:
+        linhas.append("Projetos: " + "; ".join(p.nome for p in cv.projetos))
+    return "\n".join(linhas)
+
+
+def _encurtar(texto: str, limite: int = LIMITE_CARACTERES_MENSAGEM) -> str:
+    texto = " ".join(texto.split())
+    return texto if len(texto) <= limite else texto[:limite] + " [...]"
+
+
 def _contexto(lacunas: Lacunas, curriculo: Curriculo) -> str:
-    return "\n".join([
-        "Lacunas do formando (JSON):",
-        lacunas.model_dump_json(exclude={"cabecalho"}),
-        "Currículo do formando (JSON):",
-        curriculo.model_dump_json(exclude={"cabecalho"}),
-    ])
+    return "Contexto do formando:\n" + _resumo(lacunas, curriculo)
+
+
+def _preparar_modelo(modelo: Union[Model, str]) -> Union[Model, str]:
+    """Converte 'provedor:modelo' em objeto e limita o tamanho da resposta (respeita o limite por minuto)."""
+    if isinstance(modelo, str):
+        from agno.models.utils import get_model
+
+        modelo = get_model(modelo)
+    if hasattr(modelo, "max_tokens") and getattr(modelo, "max_tokens", None) is None:
+        modelo.max_tokens = MAX_TOKENS_RESPOSTA
+    return modelo
 
 
 class ServicoTutor:
@@ -69,12 +121,13 @@ class ServicoTutor:
         self.tentativas_fidelidade = tentativas_fidelidade
         self.timeout_sandbox = timeout_sandbox
 
-        # retries + exponential_backoff tratam HTTP 429 e falhas transitórias do provedor
+        # retries + exponential_backoff tratam HTTP 429: espera 10s, 20s, 40s, 80s... (o Groq gratuito
+        # chega a pedir mais de 40s de espera quando o limite de tokens por minuto é atingido)
         comum = dict(
-            model=modelo,
+            model=_preparar_modelo(modelo),
             telemetry=telemetria,
-            retries=3,
-            delay_between_retries=5,
+            retries=6,
+            delay_between_retries=10,
             exponential_backoff=True,
         )
 
@@ -89,6 +142,7 @@ class ServicoTutor:
                 "F2 (Plano): crie tópicos apenas para habilidades listadas em `lacunas`, priorizando prioridade alta, respeitando pré-requisitos e definindo objetivos, atividades e carga horária realista.",
                 "F5 (Adaptação): quando o formando tiver baixo desempenho (< 70%) em um tópico, proponha uma sessão extra de revisão e registre o ajuste; quando dominar rápido, permita avançar.",
                 "F6 (Projetos práticos): sugira projetos práticos que gerem evidências reais para o portfólio/currículo.",
+                "Contexto do formando:\n{contexto_formando}",
             ] + REGRAS_GERAIS,
             **comum,
         )
@@ -133,16 +187,22 @@ class ServicoTutor:
             instructions=[
                 "Você coordena um time de 3 especialistas: Agente Planejador (diagnóstico, plano e adaptações), "
                 "Agente Professor (aulas e exemplos) e Agente Avaliador (exercícios e correção com sandbox).",
-                "Use as lacunas e o currículo salvos no estado da sessão (`session_state`).",
+                "Contexto do formando (resumo das lacunas e do currículo):\n{contexto_formando}",
                 "Delegue cada pedido ao especialista adequado: diagnóstico/plano/replanejamento → Planejador; "
-                "explicação de conteúdo → Professor; proposição/correção de exercício → Avaliador.",
+                "explicação de conteúdo → Professor; proposição/correção de exercício → Avaliador. "
+                "Ao delegar, inclua na tarefa as informações do formando e da conversa que o especialista precisa.",
                 "Na retomada de sessão (F8), relembre brevemente onde o formando parou com base no histórico.",
+                "Respostas objetivas: no máximo umas 300 palavras por mensagem.",
             ] + REGRAS_GERAIS,
-            add_session_state_to_context=True,
+            # O resumo do formando entra pelas instruções ({contexto_formando}); os documentos completos
+            # ficam no session_state só para gerar as saídas. Histórico curto para caber no limite do provedor.
+            add_session_state_to_context=False,
             add_history_to_context=True,
-            num_history_runs=15,
+            num_history_runs=3,
             add_team_history_to_members=True,
-            share_member_interactions=True,
+            num_team_history_runs=2,
+            share_member_interactions=False,
+            respond_directly=True,
             **comum,
         )
 
@@ -152,7 +212,7 @@ class ServicoTutor:
             name="Extrator do plano de estudos",
             instructions=[
                 "Leia as lacunas, o currículo e a conversa da tutoria e extraia o RascunhoPlano estruturado.",
-                "Crie tópicos APENAS para habilidades que aparecem no JSON de `lacunas` (nunca invente outras habilidades).",
+                "Crie tópicos APENAS para habilidades da lista de Lacunas do contexto, com o nome exatamente igual (nunca invente outras habilidades).",
                 "Garanta que TODA lacuna com `prioridade == 'alta'` tenha pelo menos um tópico.",
                 "Informe em `horas_semanais` a disponibilidade semanal do formando (ex.: 6.0), e NUNCA a soma das horas dos tópicos.",
                 "Informe em `horas_estimadas` de CADA tópico um número positivo maior que zero (ex.: 4.0, 6.0 ou 8.0; nunca 0).",
@@ -203,7 +263,7 @@ class ServicoTutor:
                 if not problemas
                 else prompt + "\n\nCorrija obrigatoriamente estes problemas da tentativa anterior:\n- " + "\n- ".join(problemas)
             )
-            bruto = agente.run(entrada).content
+            bruto = _checar(agente.run(entrada)).content
             try:
                 rascunho = bruto if isinstance(bruto, modelo_cls) else modelo_cls.model_validate_json(str(bruto))
             except ValidationError as e:
@@ -221,19 +281,20 @@ class ServicoTutor:
         estado = {
             "lacunas": lacunas.model_dump(mode="json"),
             "curriculo": curriculo.model_dump(mode="json"),
+            "contexto_formando": _resumo(lacunas, curriculo),
         }
-        saida = self.time.run(
+        saida = _checar(self.time.run(
             "Apresente-se brevemente como Tutor de Estudos, liste as lacunas encontradas para o formando, "
             "pergunte quantas horas por semana ele tem disponíveis e faça 2 perguntas rápidas de diagnóstico "
             "para confirmar o nível atual dele.",
             session_id=id_sessao,
             session_state=estado,
-        )
+        ))
         return id_sessao, str(saida.content)
 
     def conversar(self, id_sessao: str, mensagem: str) -> str:
         self._estado(id_sessao)
-        saida = self.time.run(mensagem, session_id=id_sessao)
+        saida = _checar(self.time.run(mensagem, session_id=id_sessao))
         return str(saida.content)
 
     def _estado(self, id_sessao: str) -> dict:
@@ -250,8 +311,10 @@ class ServicoTutor:
         curriculo = Curriculo.model_validate(estado["curriculo"])
         id_formando = curriculo.cabecalho.id_formando
 
+        # Cada mensagem é encurtada para a extração caber no limite de tokens por minuto do provedor;
+        # o veredito da correção e o essencial da aula costumam estar no início da resposta.
         conversa = [
-            {"papel": m.role, "texto": m.content}
+            {"papel": m.role, "texto": _encurtar(str(m.content))}
             for m in self.time.get_chat_history(session_id=id_sessao)
             if m.role in ("user", "assistant") and m.content
         ]
@@ -325,7 +388,7 @@ class ServicoTutor:
             f"Enunciado: {enunciado}\n"
             f"Resposta do formando:\n{resposta_formando}\n"
         )
-        bruto = self.corretor_estruturado.run(prompt).content
+        bruto = _checar(self.corretor_estruturado.run(prompt)).content
         aval = bruto if isinstance(bruto, AvaliacaoExercicio) else AvaliacaoExercicio.model_validate_json(str(bruto))
         return Exercicio(
             enunciado=enunciado,

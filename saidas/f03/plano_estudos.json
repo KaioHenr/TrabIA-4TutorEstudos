@@ -1,0 +1,66 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "tutor_estudos",
+    "gerado_em": "2026-11-26T21:51:35.834495-03:00",
+    "id_formando": "f03"
+  },
+  "horas_semanais": 4.0,
+  "data_inicio": "2026-11-26",
+  "data_prevista_conclusao": "2026-12-14",
+  "topicos": [
+    {
+      "ordem": 1,
+      "habilidade": "Git",
+      "titulo": "Introdução ao Git: Commits, Branches e Push",
+      "objetivos": [
+        "Entender os conceitos básicos do Git",
+        "Criar e manipular branches",
+        "Realizar commits e pushes para repositórios remotos"
+      ],
+      "prerequisitos": [],
+      "horas_estimadas": 4.0,
+      "atividades": [
+        "Exercício prático: criar um repositório local, fazer commits, criar branch e fazer push",
+        "Correção de exercício sobre commit vs push",
+        "Correção de exercício sobre criação de branch"
+      ],
+      "projeto_pratico": "Projeto de portfólio: repositório de documentação de infraestrutura com commits, branches e CI/CD",
+      "situacao": "em_andamento"
+    },
+    {
+      "ordem": 2,
+      "habilidade": "Kubernetes",
+      "titulo": "Introdução ao Kubernetes: Pods, Deployments e Serviços",
+      "objetivos": [
+        "Compreender o que é um Pod",
+        "Saber criar e gerenciar pods e deployments"
+      ],
+      "prerequisitos": [],
+      "horas_estimadas": 3.0,
+      "atividades": [
+        "Exercício prático: criar um pod simples",
+        "Responder exercício sobre pod",
+        "Criar deployment"
+      ],
+      "projeto_pratico": null,
+      "situacao": "pendente"
+    },
+    {
+      "ordem": 3,
+      "habilidade": "Terraform",
+      "titulo": "Introdução ao Terraform: Provisionamento de Infraestrutura como Código",
+      "objetivos": [
+        "Entender os conceitos básicos de Terraform",
+        "Escrever e aplicar arquivos de configuração simples"
+      ],
+      "prerequisitos": [],
+      "horas_estimadas": 3.0,
+      "atividades": [
+        "Exercício prático: criar um arquivo .tf para provisionar um recurso dummy"
+      ],
+      "projeto_pratico": null,
+      "situacao": "pendente"
+    }
+  ]
+}

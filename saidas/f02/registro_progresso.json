@@ -1,0 +1,57 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "tutor_estudos",
+    "gerado_em": "2026-11-26T21:45:02.350969-03:00",
+    "id_formando": "f02"
+  },
+  "sessoes": [
+    {
+      "data": "2026-11-26T21:45:02.350787-03:00",
+      "topico": "SQL - Consulta de total por cliente",
+      "resumo_explicacao": "O tutor confirmou que a consulta funciona e explicou possíveis melhorias, como agrupar apenas por c.id e usar COALESCE.",
+      "exercicios": [
+        {
+          "enunciado": "Escreva uma consulta que retorne o nome de cada cliente e o total gasto, considerando as tabelas clientes(id, nome) e pedidos(id, cliente_id, valor), incluindo clientes sem pedidos com total zero.",
+          "tipo": "codigo",
+          "resposta_formando": "SELECT c.nome, COALESCE(SUM(p.valor), 0) AS total FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id GROUP BY c.id, c.nome;",
+          "correto": true,
+          "feedback": "A consulta está funcional e produz o resultado esperado: nome de cada cliente e o total gasto, com zero para quem não tem pedidos. Possível refinamento: agrupar apenas por c.id."
+        }
+      ],
+      "desempenho": 1.0
+    },
+    {
+      "data": "2026-11-26T21:45:02.350787-03:00",
+      "topico": "SQL - Cláusula HAVING",
+      "resumo_explicacao": "O tutor explicou que a cláusula HAVING filtra grupos depois da agregação, diferindo de WHERE.",
+      "exercicios": [
+        {
+          "enunciado": "Qual cláusula filtra grupos depois da agregação? (a) WHERE (b) HAVING (c) ORDER BY",
+          "tipo": "objetiva",
+          "resposta_formando": "(b)",
+          "correto": true,
+          "feedback": "HAVING filtra grupos após a agregação."
+        }
+      ],
+      "desempenho": 1.0
+    },
+    {
+      "data": "2026-11-26T21:45:02.350787-03:00",
+      "topico": "Django - Makemigrations",
+      "resumo_explicacao": "O tutor descreveu que makemigrations cria arquivos de migração a partir das alterações nos modelos, sem alterá-lo.",
+      "exercicios": [
+        {
+          "enunciado": "Para que serve o comando python manage.py makemigrations?",
+          "tipo": "discursiva",
+          "resposta_formando": "Para aplicar as mudanças no banco de dados.",
+          "correto": false,
+          "feedback": "Makemigrations gera arquivos de migração; não as aplica. Para aplicar, usa‑se migrate."
+        }
+      ],
+      "desempenho": 0.0
+    }
+  ],
+  "habilidades_adquiridas": [],
+  "ajustes_plano": []
+}

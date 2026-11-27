@@ -1,0 +1,76 @@
+{
+  "cabecalho": {
+    "versao_contrato": "1.0",
+    "modulo": "tutor_estudos",
+    "gerado_em": "2026-11-26T21:44:33.228291-03:00",
+    "id_formando": "f02"
+  },
+  "horas_semanais": 10.0,
+  "data_inicio": "2026-11-26",
+  "data_prevista_conclusao": "2026-12-07",
+  "topicos": [
+    {
+      "ordem": 1,
+      "habilidade": "Django",
+      "titulo": "Django Intermediário: CRUD com Autenticação e Testes",
+      "objetivos": [
+        "Implementar autenticação de usuários no projeto Django.",
+        "Adicionar filtros avançados ao CRUD existente.",
+        "Escrever testes unitários e de integração usando pytest e Django test client.",
+        "Publicar a aplicação em ambiente de testes."
+      ],
+      "prerequisitos": [],
+      "horas_estimadas": 6.0,
+      "atividades": [
+        "Revisar e aprimorar o modelo de dados.",
+        "Configurar o sistema de autenticação com Django Rest Framework.",
+        "Implementar endpoints de CRUD com filtros.",
+        "Escrever testes para cada endpoint.",
+        "Realizar revisão de código e execução de testes."
+      ],
+      "projeto_pratico": "API de Gestão de Livros",
+      "situacao": "pendente"
+    },
+    {
+      "ordem": 2,
+      "habilidade": "SQL",
+      "titulo": "SQL Intermediário: Joins, Agrupamentos e Otimização",
+      "objetivos": [
+        "Escrever consultas avançadas utilizando INNER JOIN, LEFT JOIN, RIGHT JOIN e FULL OUTER JOIN.",
+        "Utilizar agregações com GROUP BY, HAVING, e funções de janela.",
+        "Analisar e otimizar consultas com EXPLAIN e índices."
+      ],
+      "prerequisitos": [],
+      "horas_estimadas": 5.0,
+      "atividades": [
+        "Estudar a teoria de joins e funções de agregação.",
+        "Construir consultas para casos de uso real (ex.: relatório de vendas).",
+        "Executar EXPLAIN e identificar gargalos.",
+        "Documentar resultados e recomendações de otimização."
+      ],
+      "projeto_pratico": null,
+      "situacao": "pendente"
+    },
+    {
+      "ordem": 3,
+      "habilidade": "Testes automatizados",
+      "titulo": "Testes Automatizados em Python com pytest",
+      "objetivos": [
+        "Compreender a filosofia de testes unitários e de integração.",
+        "Escrever testes usando pytest para funções simples e complexas.",
+        "Cobrir cenários de erro e casos de borda.",
+        "Integrar testes em pipeline de CI."
+      ],
+      "prerequisitos": [],
+      "horas_estimadas": 4.0,
+      "atividades": [
+        "Instalar e configurar pytest.",
+        "Escrever testes para a função soma, incluindo casos com números negativos.",
+        "Executar testes e analisar resultados.",
+        "Configurar cobertura de código com cobertura."
+      ],
+      "projeto_pratico": null,
+      "situacao": "pendente"
+    }
+  ]
+}
