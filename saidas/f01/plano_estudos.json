@@ -2,61 +2,100 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-12-11T02:13:02.101769-03:00",
+    "gerado_em": "2026-12-10T15:39:16.955814-03:00",
     "id_formando": "f01"
   },
   "horas_semanais": 6.0,
-  "data_inicio": "2026-12-11",
-  "data_prevista_conclusao": "2026-12-18",
+  "data_inicio": "2026-12-10",
+  "data_prevista_conclusao": "2026-12-26",
   "topicos": [
     {
       "ordem": 1,
       "habilidade": "Power BI",
-      "titulo": "Instalação e Configuração do Power BI Desktop",
+      "titulo": "Aprofundamento teórico em Power BI",
       "objetivos": [
-        "Instalar o Power BI Desktop",
-        "Importar dados de uma planilha Excel",
-        "Criar uma visualização básica usando o Power BI Desktop"
+        "Entender conceitos básicos e intermediários de Power BI"
       ],
       "prerequisitos": [],
       "horas_estimadas": 2.0,
       "atividades": [],
-      "projeto_pratico": "Instalar o Power BI Desktop e importar dados de uma planilha Excel, criando uma visualização básica.",
+      "projeto_pratico": "",
       "situacao": "em_andamento"
     },
     {
       "ordem": 2,
       "habilidade": "Power BI",
-      "titulo": "Transformação e Limpeza de Dados no Power BI",
+      "titulo": "Prática com dados em Power BI",
       "objetivos": [
-        "Transformar tipos de dados corretamente",
-        "Utilizar o Power Query para limpeza de dados",
-        "Criar uma visualização interativa com diferentes tipos de dados"
+        "Aprender a importar e limpar dados em Power BI"
       ],
       "prerequisitos": [
-        "Instalação e Configuração do Power BI Desktop"
+        "Aprofundamento teórico em Power BI"
       ],
       "horas_estimadas": 2.0,
       "atividades": [],
-      "projeto_pratico": "Transformar dados de uma planilha no Power Query, criando visualizações interativas com diferentes tipos de dados.",
+      "projeto_pratico": "",
       "situacao": "em_andamento"
     },
     {
       "ordem": 3,
       "habilidade": "Power BI",
-      "titulo": "Criação de Medidas com DAX",
+      "titulo": "Modelagem de relatórios interativos em Power BI",
       "objetivos": [
-        "Utilizar a linguagem DAX para criar medidas",
-        "Aplicar medidas na visualização",
-        "Avaliar e exportar o relatório final"
+        "Modelar relatórios interativos usando Power BI"
       ],
       "prerequisitos": [
-        "Transformação e Limpeza de Dados no Power BI"
+        "Prática com dados em Power BI"
       ],
       "horas_estimadas": 2.0,
       "atividades": [],
-      "projeto_pratico": "Criar medidas básicas com DAX, aplicá-las na visualização e avaliar e exportar o relatório final.",
-      "situacao": "pendente"
+      "projeto_pratico": "",
+      "situacao": "em_andamento"
+    },
+    {
+      "ordem": 4,
+      "habilidade": "Power BI",
+      "titulo": "Revisão de cardinalidade em Power BI",
+      "objetivos": [
+        "Revisar a cardinalidade entre Produto (dimensão) e Vendas (fato)"
+      ],
+      "prerequisitos": [
+        "Modelagem de relatórios interativos em Power BI"
+      ],
+      "horas_estimadas": 1.0,
+      "atividades": [],
+      "projeto_pratico": "",
+      "situacao": "em_andamento"
+    },
+    {
+      "ordem": 5,
+      "habilidade": "Apache Airflow",
+      "titulo": "Introdução à Apache Airflow",
+      "objetivos": [
+        "Entender o conceito de DAG no Apache Airflow",
+        "Compreender as tarefas e agendamento no Apache Airflow"
+      ],
+      "prerequisitos": [],
+      "horas_estimadas": 2.0,
+      "atividades": [],
+      "projeto_pratico": "",
+      "situacao": "em_andamento"
+    },
+    {
+      "ordem": 6,
+      "habilidade": "Power BI",
+      "titulo": "Criar um modelo dimensional básico em Power BI",
+      "objetivos": [
+        "Criar uma fact table e dimension tables em Power BI",
+        "Realizar joins entre fact e dimension tables"
+      ],
+      "prerequisitos": [
+        "Revisão de cardinalidade em Power BI"
+      ],
+      "horas_estimadas": 4.0,
+      "atividades": [],
+      "projeto_pratico": "Monitoramento de vendas de supermercado",
+      "situacao": "em_andamento"
     }
   ]
 }

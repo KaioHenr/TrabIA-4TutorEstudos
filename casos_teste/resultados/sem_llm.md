@@ -12,6 +12,6 @@
 
 | Formando | Situação |
 |---|---|
-| f01 | verificador ok; cobre alta: True; tópicos fora das lacunas: nenhum; disponibilidade coerente: True; sessões: 1; ajustes: 1 |
+| f01 | verificador ok; cobre alta: True; tópicos fora das lacunas: nenhum; disponibilidade coerente: True; sessões: 2; ajustes: 1 |
 | f02 | verificador ok; cobre alta: True; tópicos fora das lacunas: nenhum; disponibilidade coerente: True; sessões: 2; ajustes: 2 |
 | f03 | verificador ok; cobre alta: True; tópicos fora das lacunas: nenhum; disponibilidade coerente: True; sessões: 5; ajustes: 3 |
