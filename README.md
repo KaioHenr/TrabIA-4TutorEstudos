@@ -36,16 +36,7 @@ Recebe `Lacunas` + `Curriculo`, conduz a tutoria com um **Time Agno** (`Planejad
 
 ## Instalação
 
-Requer Python 3.10 ou superior. Com o kit na pasta vizinha `../kit-ecossistema`, o jeito mais rápido é o script que prepara tudo (ambiente virtual, dependências, `.env`, conferência da chave e testes):
-
-```bash
-python preparar_ambiente.py                        # ou: python preparar_ambiente.py --kit C:/caminho/do/kit
-python preparar_ambiente.py --ollama               # também prepara um modelo local (Ollama), sem chave
-```
-
-Com `--ollama`, o script instala o Ollama (usando o `OllamaSetup.exe` se ele estiver na pasta do repositório ou na de cima; ele não vai para o Git), abre o Ollama, baixa o modelo (`qwen2.5:7b`, ou outro com `--modelo-ollama`) e pergunta se deve trocar o `MODELO_LLM` do `.env`. O modelo local não tem limite de tokens nem precisa de internet, mas é mais lento sem placa de vídeo e erra mais as chamadas de ferramenta que o `gpt-oss-120b`.
-
-Ou, manualmente:
+Requer Python 3.10 ou superior. Com o kit na pasta vizinha `../kit-ecossistema`:
 
 ```bash
 python -m venv .venv
@@ -58,7 +49,7 @@ pip install -e ".[groq,ollama,anthropic,testes]"
 
 Copie `.env.exemplo` para `.env` e escolha o provedor em `MODELO_LLM` (formato `provedor:modelo`):
 
-- **Groq (camada gratuita):** `MODELO_LLM=groq:openai/gpt-oss-120b` e `GROQ_API_KEY=...`.
+- **Groq (camada gratuita):** `MODELO_LLM=groq:llama-3.3-70b-versatile` e `GROQ_API_KEY=...`.
 - **Ollama (local, gratuito):** `MODELO_LLM=ollama:qwen2.5:7b` (com o Ollama em execução).
 - **Anthropic:** `MODELO_LLM=anthropic:claude-sonnet-4-5` e `ANTHROPIC_API_KEY=...`.
 
@@ -110,7 +101,5 @@ Detalhes em [`casos_teste/README.md`](casos_teste/README.md).
 ## Limitações conhecidas
 
 - Exercícios de linguagens sem runtime na sandbox (como medidas DAX do Power BI) são corrigidos conceitualmente pelo agente avaliador, sem execução.
-- Modelos locais muito pequenos (como `llama3.2` 3B) apresentam instabilidade em *tool calling* dentro do `Team` (alucinação de chamada de ferramenta e repetição no histórico) e exigem novas tentativas na extração estruturada; recomenda-se um modelo com suporte robusto a ferramentas (Groq `openai/gpt-oss-120b`, `qwen2.5:7b` ou Claude). As falhas observadas estão em `relatorio/anotacoes_falhas.md`.
-- Na camada gratuita do Groq há limite de 8.000 tokens por minuto e de 200 mil por dia em cada modelo. O contexto enviado ao modelo é resumido para caber nesse limite; se a cota diária acabar, troque temporariamente para `groq:openai/gpt-oss-20b` (as saídas de f02 e f03 foram geradas com ele).
-- Erros do provedor (modelo inexistente, cota esgotada) interrompem a execução com uma mensagem clara (código de saída 4 na linha de comando, HTTP 502 na API), em vez de virarem resposta do tutor.
+- Modelos locais muito pequenos (como `llama3.2` 3B) apresentam instabilidade em *tool calling* dentro do `Team` (alucinação de chamada de ferramenta e repetição no histórico) e exigem novas tentativas na extração estruturada; recomenda-se um modelo com suporte robusto a ferramentas (Groq 70B, `qwen2.5:7b` ou Claude). As falhas observadas estão em `relatorio/anotacoes_falhas.md`.
 - As datas das sessões no `RegistroProgresso` são as do momento em que o resultado é gerado.

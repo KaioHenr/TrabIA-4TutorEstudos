@@ -149,8 +149,8 @@
       "prerequisitos_ok": true,
       "respeita_disponibilidade": true,
       "topicos_fora_das_lacunas": [],
-      "sessoes": 3,
-      "ajustes_plano": 2
+      "sessoes": 2,
+      "ajustes_plano": 1
     },
     {
       "formando": "f02",
@@ -160,8 +160,8 @@
       "prerequisitos_ok": true,
       "respeita_disponibilidade": true,
       "topicos_fora_das_lacunas": [],
-      "sessoes": 3,
-      "ajustes_plano": 0
+      "sessoes": 2,
+      "ajustes_plano": 2
     },
     {
       "formando": "f03",
@@ -171,8 +171,8 @@
       "prerequisitos_ok": true,
       "respeita_disponibilidade": true,
       "topicos_fora_das_lacunas": [],
-      "sessoes": 4,
-      "ajustes_plano": 0
+      "sessoes": 5,
+      "ajustes_plano": 3
     }
   ],
   "adaptacao": [
@@ -187,8 +187,8 @@
       "id": "A02",
       "formando": "f03",
       "esperado": true,
-      "obtido": false,
-      "acertou": false
+      "obtido": true,
+      "acertou": true
     }
   ]
 }

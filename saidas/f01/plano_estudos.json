@@ -2,72 +2,99 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-11-26T21:22:13.137754-03:00",
+    "gerado_em": "2026-12-10T15:39:16.955814-03:00",
     "id_formando": "f01"
   },
   "horas_semanais": 6.0,
-  "data_inicio": "2026-11-26",
-  "data_prevista_conclusao": "2026-12-19",
+  "data_inicio": "2026-12-10",
+  "data_prevista_conclusao": "2026-12-26",
   "topicos": [
     {
       "ordem": 1,
       "habilidade": "Power BI",
-      "titulo": "Modelagem Dimensional no Power BI",
+      "titulo": "Aprofundamento teórico em Power BI",
       "objetivos": [
-        "Compreender os conceitos de tabela fato, tabela dimensão e granularidade",
-        "Definir e implementar um modelo estrela para um caso de negócio (ex.: indicadores de matrícula)",
-        "Configurar relacionamentos corretos entre tabelas no Power BI"
+        "Entender conceitos básicos e intermediários de Power BI"
       ],
       "prerequisitos": [],
-      "horas_estimadas": 8.0,
-      "atividades": [
-        "Assistir aula introdutória sobre modelagem dimensional",
-        "Estudar artigo sobre boas práticas de modelagem no Power BI",
-        "Praticar criando modelo dimensional usando dataset de matrículas fornecido",
-        "Revisar exercício de definição de tabela fato já corrigido"
-      ],
-      "projeto_pratico": "Desenvolver um dashboard de indicadores de matrícula utilizando modelagem dimensional (tabelas fato e dimensão) no Power BI",
+      "horas_estimadas": 2.0,
+      "atividades": [],
+      "projeto_pratico": "",
       "situacao": "em_andamento"
     },
     {
       "ordem": 2,
       "habilidade": "Power BI",
-      "titulo": "Métricas e DAX no Power BI",
+      "titulo": "Prática com dados em Power BI",
       "objetivos": [
-        "Entender a sintaxe básica do DAX",
-        "Criar medidas comuns como ticket médio, total de vendas, contagem de pedidos",
-        "Aplicar funções de filtro e cálculo avançado"
+        "Aprender a importar e limpar dados em Power BI"
       ],
       "prerequisitos": [
-        "Modelagem Dimensional no Power BI"
+        "Aprofundamento teórico em Power BI"
       ],
-      "horas_estimadas": 6.0,
-      "atividades": [
-        "Revisar a medida DAX de ticket médio corrigida",
-        "Resolver exercícios de DAX propostos",
-        "Implementar medidas no relatório criado no tópico anterior"
-      ],
-      "projeto_pratico": null,
-      "situacao": "pendente"
+      "horas_estimadas": 2.0,
+      "atividades": [],
+      "projeto_pratico": "",
+      "situacao": "em_andamento"
     },
     {
       "ordem": 3,
-      "habilidade": "Apache Airflow",
-      "titulo": "Introdução ao Apache Airflow",
+      "habilidade": "Power BI",
+      "titulo": "Modelagem de relatórios interativos em Power BI",
       "objetivos": [
-        "Entender o que é uma DAG e sua estrutura",
-        "Instalar e configurar o Airflow localmente",
-        "Criar uma DAG simples com duas tarefas de exemplo"
+        "Modelar relatórios interativos usando Power BI"
+      ],
+      "prerequisitos": [
+        "Prática com dados em Power BI"
+      ],
+      "horas_estimadas": 2.0,
+      "atividades": [],
+      "projeto_pratico": "",
+      "situacao": "em_andamento"
+    },
+    {
+      "ordem": 4,
+      "habilidade": "Power BI",
+      "titulo": "Revisão de cardinalidade em Power BI",
+      "objetivos": [
+        "Revisar a cardinalidade entre Produto (dimensão) e Vendas (fato)"
+      ],
+      "prerequisitos": [
+        "Modelagem de relatórios interativos em Power BI"
+      ],
+      "horas_estimadas": 1.0,
+      "atividades": [],
+      "projeto_pratico": "",
+      "situacao": "em_andamento"
+    },
+    {
+      "ordem": 5,
+      "habilidade": "Apache Airflow",
+      "titulo": "Introdução à Apache Airflow",
+      "objetivos": [
+        "Entender o conceito de DAG no Apache Airflow",
+        "Compreender as tarefas e agendamento no Apache Airflow"
       ],
       "prerequisitos": [],
-      "horas_estimadas": 5.0,
-      "atividades": [
-        "Assistir vídeo de introdução ao Airflow",
-        "Ler documentação oficial sobre DAGs",
-        "Escrever e testar uma DAG de exemplo no ambiente local",
-        "Corrigir exercício sobre definição de DAG já realizado"
+      "horas_estimadas": 2.0,
+      "atividades": [],
+      "projeto_pratico": "",
+      "situacao": "em_andamento"
+    },
+    {
+      "ordem": 6,
+      "habilidade": "Power BI",
+      "titulo": "Criar um modelo dimensional básico em Power BI",
+      "objetivos": [
+        "Criar uma fact table e dimension tables em Power BI",
+        "Realizar joins entre fact e dimension tables"
       ],
-      "projeto_pratico": null,
+      "prerequisitos": [
+        "Revisão de cardinalidade em Power BI"
+      ],
+      "horas_estimadas": 4.0,
+      "atividades": [],
+      "projeto_pratico": "Monitoramento de vendas de supermercado",
       "situacao": "em_andamento"
     }
   ]

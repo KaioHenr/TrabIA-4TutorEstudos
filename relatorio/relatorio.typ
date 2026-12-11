@@ -7,7 +7,7 @@
   title: "Ecossistema de Agentes: Módulo 4 — Tutor de estudos",
   subtitle: "Relatório do trabalho prático",
   author: ("Kaio", "Samiya", "Pedro Renã", "Tertuliano", "Heitor"),
-  cover-authors: [Kaio (matrícula) \ Samiya (matrícula) \ Pedro Renã (matrícula) \ Tertuliano (matrícula) \ Heitor (matrícula)],
+  cover-authors: [Kaio (20221bsi0021) \ Samiya (20222bsi0040) \ Pedro Renã (20232BSI0387) \ Tertuliano (20232bsi0069) \ Heitor (20232bsi0271)],
   professor: "Dr. Sérgio Nery Simões",
   course: "Inteligência Artificial",
 )
@@ -65,9 +65,9 @@ O módulo usa o identificador `tutor_estudos`. As entradas obrigatórias são `L
     col-widths: (auto, 1fr, auto, auto),
     headers: ([Formando], [Arquivos de entrada], [Validador], [Verificador]),
     rows: (
-      ([f01], [`exemplos/f01/lacunas.json`, `exemplos/f01/curriculo.json`], [OK], [OK]),
-      ([f02], [`exemplos/f02/lacunas.json`, `exemplos/f02/curriculo.json`], [OK], [OK]),
-      ([f03], [`exemplos/f03/lacunas.json`, `exemplos/f03/curriculo.json`], [OK], [OK]),
+      ([f01], [`exemplos/f01/lacunas.json`, `exemplos/f01/curriculo.json`], [[preencher]], [[preencher]]),
+      ([f02], [`exemplos/f02/lacunas.json`, `exemplos/f02/curriculo.json`], [[preencher]], [[preencher]]),
+      ([f03], [`exemplos/f03/lacunas.json`, `exemplos/f03/curriculo.json`], [[preencher]], [[preencher]]),
     ),
   ),
   caption: [Conformidade das saídas com o contrato.],
@@ -85,7 +85,7 @@ O módulo usa o identificador `tutor_estudos`. As entradas obrigatórias são `L
       ([F2], [Plano priorizado com pré-requisitos e datas], [Completa], [Datas calculadas em código; cobertura de prioridade alta verificada.]),
       ([F3], [Aulas em sessões], [Completa], [Agente Professor.]),
       ([F4], [Exercícios com correção, inclusive de código], [Completa], [Python e SQL corrigidos em código; DAX e discursivas pelo modelo.]),
-      ([F5], [Adaptação ao desempenho], [Parcial], [Ajustes registrados em `ajustes_plano`; ocorreram em f01 (2 ajustes) e em 1 dos 2 casos de baixo desempenho (A01/A02), mas não em f02 e f03.]),
+      ([F5], [Adaptação ao desempenho], [[preencher]], [Ajustes registrados em `ajustes_plano`; conferir nos casos A01 e A02.]),
       ([F6], [Sugestão de projetos práticos], [Completa], [Campo `projeto_pratico` dos tópicos.]),
       ([F7], [Progresso com evidências], [Completa], [Habilidade adquirida sem evidência é rejeitada em código.]),
       ([F8], [Memória entre sessões], [Completa], [SQLite; retomada com `--sessao` ou pela interface.]),
@@ -106,11 +106,9 @@ As métricas seguem o caderno: *acerto do avaliador* (casos em que o veredito co
     col-widths: (1fr, auto, auto),
     headers: ([Métrica], [Casos], [Resultado]),
     rows: (
-      ([Acerto do avaliador na correção (só as corrigidas em código, sem modelo)], [7 de 20], [7/7 (100%)]),
-      ([Acerto do avaliador na correção (todas, com modelo)], [20], [[preencher]]),
+      ([Acerto do avaliador na correção], [20], [[preencher]]),
       ([Planos que cumprem todos os critérios], [4], [[preencher]]),
-      ([Saídas f01–f03 que cobrem a prioridade alta, sem tópicos fora das lacunas e com disponibilidade coerente], [3], [3/3 (100%)]),
-      ([Adaptação após baixo desempenho], [2], [1/2 (50%)]),
+      ([Adaptação após baixo desempenho], [2], [[preencher]]),
       ([Execução isolada bloqueia código perigoso e laço infinito], [6], [6/6 (100%)]),
       ([Guardrails de fidelidade e evidência], [4], [4/4 (100%)]),
       ([Qualidade das explicações (rubrica, 0 a 10)], [6 aulas], [[preencher]]),
@@ -119,7 +117,7 @@ As métricas seguem o caderno: *acerto do avaliador* (casos em que o veredito co
   caption: [Resultados da avaliação experimental.],
 ) <tab-resultados>
 
-As saídas de f01 foram geradas em 26/11/2026 com o modelo `openai/gpt-oss-120b` na camada gratuita do Groq; as de f02 e f03, no mesmo dia, com `openai/gpt-oss-20b`, porque a cota diária de tokens do 120b se esgotou. As conversas seguem os roteiros de `casos_teste/roteiros/` e foram gravadas com o comando `simular`, com a transcrição em `saidas/fXX/transcricao.md`. As três saídas passam no validador e no verificador do kit, cobrem todas as lacunas de prioridade alta, não incluem habilidades fora das lacunas e têm data de conclusão coerente com a disponibilidade informada. A saída de f01, gerada com o modelo maior, é a mais completa: três sessões com exercícios, dois ajustes do plano e três habilidades adquiridas com evidência. As de f02 e f03 são mais pobres (ver Análise de falhas), o que já sugere uma comparação entre modelos. [preencher: resultados com modelo dos casos C01–C20 e P01–P04 e nota da rubrica, e a interpretação.]
+[preencher: modelo de linguagem usado (provedor e nome), data da execução e interpretação dos resultados. Opcional, com bônus: repetir com um segundo modelo e comparar.]
 
 = Análise de falhas
 
@@ -127,18 +125,13 @@ Durante o desenvolvimento, com o modelo local `llama3.2` (3B), foram observadas 
 
 - *Chamada incorreta de tool e laço no histórico.* Ao receber uma função do formando, o modelo tratou o nome da função como uma tool, devolveu um JSON cru como resposta e, com esse JSON no histórico da sessão, passou a repeti-lo em todas as mensagens seguintes. Causa provável: suporte fraco a tool calling em modelos pequenos, num contexto com time, delegação e tools. Mitigação: usar modelos com tool calling mais robusto.
 - *Restrição numérica violada na saída estruturada.* O extrator preencheu `horas_estimadas = 0` em todos os tópicos, o que gerava erro 500. Mitigação: o erro de validação passou a ser devolvido ao extrator para correção, com resposta 422 se as tentativas se esgotarem, e um teste de regressão.
-- *Alucinação de data e de habilidades.* O extrator gravou uma data de 2023 na sessão, criou tópicos de SQL e Python que não estavam nas lacunas de f01 e confundiu a soma das horas com a disponibilidade semanal. Mitigação: a data passou a ser calculada em código e a verificação de fidelidade passou a rejeitar habilidades fora das lacunas e disponibilidade irreal. A auditoria dos casos de teste detectou que as saídas de f01 geradas antes dessa correção ainda continham os tópicos indevidos; elas foram geradas novamente com o comando `simular` e a nova auditoria não encontrou tópicos fora das lacunas.
+- *Alucinação de data e de habilidades.* O extrator gravou uma data de 2023 na sessão, criou tópicos de SQL e Python que não estavam nas lacunas de f01 e confundiu a soma das horas com a disponibilidade semanal. Mitigação: a data passou a ser calculada em código e a verificação de fidelidade passou a rejeitar habilidades fora das lacunas e disponibilidade irreal. A auditoria dos casos de teste detectou que as saídas de f01 geradas antes dessa correção ainda continham os tópicos indevidos. [preencher: confirmar que foram geradas novamente com o comando `simular`.]
 
-Na geração das saídas com o Groq, em 26/11/2026, foram observadas mais estas falhas:
-
-- *Modelo retirado do provedor.* O modelo configurado inicialmente (`llama-3.3-70b-versatile`) deixou de existir no Groq (erro 404). Pior que o erro em si: a mensagem de erro do provedor era devolvida como se fosse a resposta do tutor e acabava gravada na conversa. Mitigação: o serviço passou a conferir o estado de cada execução do Agno e a interromper com uma mensagem clara (`ErroModelo`, código de saída 4 na linha de comando e HTTP 502 na API), com teste automatizado; o modelo padrão passou a ser `openai/gpt-oss-120b`.
-- *Limite de tokens por minuto.* Uma única chamada chegou a 8.798 tokens, acima do limite de 8.000 por minuto da camada gratuita (erros 413 e 429), porque as lacunas e o currículo completos iam em todas as mensagens, junto com o histórico do time e dos membros. Mitigação: o contexto do formando passou a ir resumido, o histórico foi limitado às últimas trocas, as respostas foram limitadas em tamanho e as novas tentativas passaram a esperar mais (espera exponencial a partir de 10 s).
-- *Chamada de tool malformada no modelo menor.* O `gpt-oss-20b` gerou uma vez uma chamada de tool com JSON inválido (erro 400 `tool_use_failed`); a nova tentativa automática resolveu.
-- *Extração incompleta com o modelo menor.* Em f02 o exercício de pytest não foi registrado e nenhuma habilidade foi marcada como adquirida; em f03 nenhum ajuste do plano foi registrado, apesar do baixo desempenho no roteiro, e sessões sem exercício ficaram com desempenho 0,0. Causa provável: modelo menor e mensagens do formando truncadas para caber no limite de tokens. Mitigação proposta para a entrega final: gerar f02 e f03 de novo com o 120b e não calcular desempenho em sessões sem exercício.
+[preencher: falhas observadas na execução dos casos de teste.]
 
 = Uso de ferramentas de IA no desenvolvimento
 
-O grupo usou o Claude Code (Anthropic) como assistente na organização do repositório, na revisão e correção do código, na escrita dos casos de teste, no diagnóstico dos erros do provedor do modelo e na redação de partes deste relatório. Todo o resultado foi conferido pelos testes automatizados (`pytest`), pelo validador e pelo verificador do kit, pelo conferidor de entrega (`carreira-checar-entrega`) e pela leitura das transcrições geradas. [preencher: outros assistentes usados e como cada membro conferiu a sua parte.]
+[preencher: quais assistentes de IA foram usados (por exemplo, Claude Code), em que partes (estrutura do repositório, código, casos de teste, revisão) e como o resultado foi conferido (testes automatizados, verificador e conferidor do kit, leitura do código por todos os membros).]
 
 = Conclusão
 

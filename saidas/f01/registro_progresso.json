@@ -2,91 +2,56 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-11-26T21:22:47.787844-03:00",
+    "gerado_em": "2026-12-10T15:41:21.742255-03:00",
     "id_formando": "f01"
   },
   "sessoes": [
     {
-      "data": "2026-11-26T21:22:47.787766-03:00",
-      "topico": "Modelagem dimensional no Power BI",
-      "resumo_explicacao": "Introdução ao modelo dimensional, conceitos de tabelas fato e dimensão, e estudo da cardinalidade entre fato e dimensão.",
+      "data": "2026-12-10T15:41:21.742121-03:00",
+      "topico": "Modelagem Dimensional no Power BI",
+      "resumo_explicacao": "Aula didática sobre modelagem dimensional, incluindo conceitos de tabela fato e tabela dimensão. Exercícios discursivos sobre as respostas corretas para conceitos de tabela fato e cardinalidade entre Produto (dimensão) e Vendas (fato).",
+      "exercicios": [],
+      "desempenho": 0.0
+    },
+    {
+      "data": "2026-12-10T15:41:21.742121-03:00",
+      "topico": "Correção de Exercícios e Exercício Prático",
+      "resumo_explicacao": "Correção de um exercício de DAX e proposta de exercício prático de modelagem dimensional no Power BI.",
       "exercicios": [
         {
-          "enunciado": "O que é uma tabela fato num modelo dimensional?",
+          "enunciado": "O que é uma tabela fato?",
           "tipo": "discursiva",
-          "resposta_formando": "É a tabela que registra os eventos do negócio, como vendas, com medidas numéricas e chaves para as dimensões.",
+          "resposta_formando": "É a tabela que registra eventos do negócio, como vendas, com medidas numéricas e chaves estrangeiras para as dimensões. Ela captura os dados de negócio e suas relações com as dimensões.",
           "correto": true,
-          "feedback": "Resposta correta. A tabela fato realmente armazena os eventos de negócio com métricas quantitativas e chaves que referenciam as dimensões."
+          "feedback": "Resposta correta! Excelente entendimento."
         },
         {
-          "enunciado": "Qual a cardinalidade entre as tabelas Produto (dimensão) e Vendas (fato)? (a) um para um (b) um para muitos (c) muitos para muitos",
+          "enunciado": "Qual a cardinalidade entre Produto (dimensão) e Vendas (fato)?",
           "tipo": "objetiva",
-          "resposta_formando": "(c)",
+          "resposta_formando": "c",
           "correto": false,
-          "feedback": "Resposta incorreta. A cardinalidade correta é (b) um para muitos: cada produto pode aparecer em várias linhas de vendas, mas cada linha de venda referencia apenas um produto."
+          "feedback": "Resposta incorreta. A cardinalidade correta é 1:N. Tenha em mente que um produto pode ter múltiplas vendas, mas uma venda é de apenas um produto."
+        },
+        {
+          "enunciado": "Escreva uma medida DAX para o ticket médio dividindo o faturamento (soma de Vendas[Valor]) pelo número de pedidos distintos (Vendas[IdPedido]).",
+          "tipo": "codigo",
+          "resposta_formando": "Ticket Médio = DIVIDE(SUM(Vendas[Valor]), DISTINCTCOUNT(Vendas[IdPedido]))",
+          "correto": false,
+          "feedback": "Resposta incorreta. O DISTINCTCOUNT precisa ser aplicado corretamente. A resposta correta é Ticket Médio = DIVIDE(SUM(Vendas[Valor]), COUNTROWS(DISTINCT(Vendas[IdPedido])))."
+        },
+        {
+          "enunciado": "Crie um modelo dimensional básico em Power BI para o projeto de monitoramento de vendas de supermercado.",
+          "tipo": "objetiva",
+          "resposta_formando": "1. Crie uma Fact Table: Adicione colunas para IdPedido, Data, Valor, IdCliente, IdProduto. 2. Crie Dimension Tables: Cliente: Colunas IdCliente, Nome. Produto: Colunas IdProduto, Nome, Categoria. 3. Realize Joins: Realize o join entre a fact table e as dimension tables.",
+          "correto": true,
+          "feedback": "Resposta correta! Você seguiu corretamente as instruções. Parabéns!"
         }
       ],
       "desempenho": 0.5
-    },
-    {
-      "data": "2026-11-26T21:22:47.787766-03:00",
-      "topico": "Medidas DAX no Power BI",
-      "resumo_explicacao": "Apresentação de funções DAX para criação de métricas, foco na medida de ticket médio.",
-      "exercicios": [
-        {
-          "enunciado": "Escreva uma medida DAX para o ticket médio, dividindo o faturamento (soma de Vendas[Valor]) pelo número de pedidos distintos (Vendas[IdPedido]).",
-          "tipo": "codigo",
-          "resposta_formando": "Ticket Médio = DIVIDE(SUM(Vendas[Valor]), DISTINCTCOUNT(Vendas[IdPedido]))",
-          "correto": true,
-          "feedback": "Medida correta. A função DIVIDE garante tratamento de divisão por zero e a combinação de SUM e DISTINCTCOUNT está adequada."
-        }
-      ],
-      "desempenho": 1.0
-    },
-    {
-      "data": "2026-11-26T21:22:47.787766-03:00",
-      "topico": "Introdução ao Apache Airflow",
-      "resumo_explicacao": "Conceitos básicos do Airflow, arquitetura e componentes principais.",
-      "exercicios": [
-        {
-          "enunciado": "O que é uma DAG no Airflow?",
-          "tipo": "discursiva",
-          "resposta_formando": "É um grafo acíclico dirigido que define as tarefas de um fluxo e as dependências entre elas, com o agendamento de execução.",
-          "correto": true,
-          "feedback": "Resposta correta. Uma DAG (Directed Acyclic Graph) representa o conjunto de tarefas e suas dependências, permitindo o agendamento no Airflow."
-        }
-      ],
-      "desempenho": 1.0
     }
   ],
-  "habilidades_adquiridas": [
-    {
-      "nome": "Modelagem dimensional",
-      "categoria": "tecnica",
-      "nivel": "basico",
-      "evidencias": [
-        "Exercício 1 – definição correta de tabela fato"
-      ]
-    },
-    {
-      "nome": "DAX - medida de ticket médio",
-      "categoria": "tecnica",
-      "nivel": "basico",
-      "evidencias": [
-        "Exercício 3 – medida DAX implementada corretamente"
-      ]
-    },
-    {
-      "nome": "Conceitos de DAG no Apache Airflow",
-      "categoria": "tecnica",
-      "nivel": "basico",
-      "evidencias": [
-        "Exercício 4 – definição correta de DAG"
-      ]
-    }
-  ],
+  "habilidades_adquiridas": [],
   "ajustes_plano": [
-    "Revisão da seção de cardinalidade entre tabelas fato e dimensão, adicionando explicação detalhada e exercício extra.",
-    "Inserido módulo introdutório de Apache Airflow no plano de estudos."
+    "Incluímos uma revisão de cardinalidade em Power BI ao plano de estudos do formando, com ênfase na cardinalidade entre Produto (dimensão) e Vendas (fato). Marque esta revisão como uma tarefa prioritária."
   ]
 }
