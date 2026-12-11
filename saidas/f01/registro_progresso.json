@@ -2,56 +2,51 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-12-10T15:41:21.742255-03:00",
+    "gerado_em": "2026-12-11T02:13:43.788346-03:00",
     "id_formando": "f01"
   },
   "sessoes": [
     {
-      "data": "2026-12-10T15:41:21.742121-03:00",
-      "topico": "Modelagem Dimensional no Power BI",
-      "resumo_explicacao": "Aula didática sobre modelagem dimensional, incluindo conceitos de tabela fato e tabela dimensão. Exercícios discursivos sobre as respostas corretas para conceitos de tabela fato e cardinalidade entre Produto (dimensão) e Vendas (fato).",
-      "exercicios": [],
-      "desempenho": 0.0
-    },
-    {
-      "data": "2026-12-10T15:41:21.742121-03:00",
-      "topico": "Correção de Exercícios e Exercício Prático",
-      "resumo_explicacao": "Correção de um exercício de DAX e proposta de exercício prático de modelagem dimensional no Power BI.",
+      "data": "2026-12-11T02:13:43.788294-03:00",
+      "topico": "Instalação e Importação de Dados no Power BI Desktop",
+      "resumo_explicacao": "Aulas e exercícios sobre a instalação do Power BI Desktop e a importação de dados de uma planilha Excel, incluindo a preparação dos dados para visualização.",
       "exercicios": [
         {
-          "enunciado": "O que é uma tabela fato?",
+          "enunciado": "Instalação do Power BI Desktop",
           "tipo": "discursiva",
-          "resposta_formando": "É a tabela que registra eventos do negócio, como vendas, com medidas numéricas e chaves estrangeiras para as dimensões. Ela captura os dados de negócio e suas relações com as dimensões.",
+          "resposta_formando": "Instalação Baixei e instalei o Power BI Desktop pelo site oficial da Microsoft. A captura de tela está em anexo.",
           "correto": true,
-          "feedback": "Resposta correta! Excelente entendimento."
+          "feedback": "Você seguiu os passos corretamente e instalou o Power BI Desktop. Parabéns!"
         },
         {
-          "enunciado": "Qual a cardinalidade entre Produto (dimensão) e Vendas (fato)?",
-          "tipo": "objetiva",
-          "resposta_formando": "c",
-          "correto": false,
-          "feedback": "Resposta incorreta. A cardinalidade correta é 1:N. Tenha em mente que um produto pode ter múltiplas vendas, mas uma venda é de apenas um produto."
-        },
-        {
-          "enunciado": "Escreva uma medida DAX para o ticket médio dividindo o faturamento (soma de Vendas[Valor]) pelo número de pedidos distintos (Vendas[IdPedido]).",
-          "tipo": "codigo",
-          "resposta_formando": "Ticket Médio = DIVIDE(SUM(Vendas[Valor]), DISTINCTCOUNT(Vendas[IdPedido]))",
-          "correto": false,
-          "feedback": "Resposta incorreta. O DISTINCTCOUNT precisa ser aplicado corretamente. A resposta correta é Ticket Médio = DIVIDE(SUM(Vendas[Valor]), COUNTROWS(DISTINCT(Vendas[IdPedido])))."
-        },
-        {
-          "enunciado": "Crie um modelo dimensional básico em Power BI para o projeto de monitoramento de vendas de supermercado.",
-          "tipo": "objetiva",
-          "resposta_formando": "1. Crie uma Fact Table: Adicione colunas para IdPedido, Data, Valor, IdCliente, IdProduto. 2. Crie Dimension Tables: Cliente: Colunas IdCliente, Nome. Produto: Colunas IdProduto, Nome, Categoria. 3. Realize Joins: Realize o join entre a fact table e as dimension tables.",
+          "enunciado": "Importação de dados de uma planilha Excel",
+          "tipo": "discursiva",
+          "resposta_formando": "Importação de dados Obter dados → Excel → selecionei o arquivo de vendas → No Navegador marquei a planilha → Transformar Dados → No Power Query alterei os tipos de dados (data → tipo Data, vendas → Número Decimal) → Fechar e Aplicar.",
           "correto": true,
-          "feedback": "Resposta correta! Você seguiu corretamente as instruções. Parabéns!"
+          "feedback": "Você importou os dados do Excel e realizou as transformações necessárias. É importante manter os tipos de dados corretos para evitar erros no Power BI."
+        },
+        {
+          "enunciado": "Primeira visualização: Gráfico de barras empilhadas",
+          "tipo": "discursiva",
+          "resposta_formando": "No modo Relatório selecionei \"Gráfico de barras empilhadas\", arrastei o campo Mês para o eixo X e o campo Vendas para o eixo Y, título definido como \"Evolução das vendas mensais\". Salvei como dashboard_vendas.pbix.",
+          "correto": true,
+          "feedback": "Você criou uma visualização simples e a formatou adequadamente. Isso é um excelente começo!"
         }
       ],
-      "desempenho": 0.5
+      "desempenho": 1.0
     }
   ],
-  "habilidades_adquiridas": [],
+  "habilidades_adquiridas": [
+    {
+      "nome": "Power BI",
+      "categoria": "ferramenta",
+      "nivel": "intermediario",
+      "evidencias": [
+        "Criação de visualizações básicas e importação de dados no Power BI Desktop"
+      ]
+    }
+  ],
   "ajustes_plano": [
-    "Incluímos uma revisão de cardinalidade em Power BI ao plano de estudos do formando, com ênfase na cardinalidade entre Produto (dimensão) e Vendas (fato). Marque esta revisão como uma tarefa prioritária."
+    "Adicionado exercícios de criação de visualizações interativas e medidas com DAX para aprimorar as habilidades do formando em Power BI."
   ]
 }
