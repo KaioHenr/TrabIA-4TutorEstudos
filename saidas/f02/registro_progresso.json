@@ -2,56 +2,43 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-11-26T21:45:02.350969-03:00",
+    "gerado_em": "2026-12-10T16:05:50.256721-03:00",
     "id_formando": "f02"
   },
   "sessoes": [
     {
-      "data": "2026-11-26T21:45:02.350787-03:00",
-      "topico": "SQL - Consulta de total por cliente",
-      "resumo_explicacao": "O tutor confirmou que a consulta funciona e explicou possíveis melhorias, como agrupar apenas por c.id e usar COALESCE.",
+      "data": "2026-12-10T16:05:50.256608-03:00",
+      "topico": "LEFT JOIN, Agregação e HAVING",
+      "resumo_explicacao": "Aula teórica e prática sobre LEFT JOIN, agregação e HAVING. Exercícios práticos corrigidos.",
+      "exercicios": [],
+      "desempenho": 0.0
+    },
+    {
+      "data": "2026-12-10T16:05:50.256608-03:00",
+      "topico": "Testes Automatizados com pytest",
+      "resumo_explicacao": "Aula teórica e prática sobre introdução a pytest, cobertura de testes e exercícios práticos corrigidos.",
       "exercicios": [
         {
-          "enunciado": "Escreva uma consulta que retorne o nome de cada cliente e o total gasto, considerando as tabelas clientes(id, nome) e pedidos(id, cliente_id, valor), incluindo clientes sem pedidos com total zero.",
+          "enunciado": "Escreva um teste para def soma(a, b): return a + b cobrindo um número negativo.",
           "tipo": "codigo",
-          "resposta_formando": "SELECT c.nome, COALESCE(SUM(p.valor), 0) AS total FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id GROUP BY c.id, c.nome;",
-          "correto": true,
-          "feedback": "A consulta está funcional e produz o resultado esperado: nome de cada cliente e o total gasto, com zero para quem não tem pedidos. Possível refinamento: agrupar apenas por c.id."
-        }
-      ],
-      "desempenho": 1.0
-    },
-    {
-      "data": "2026-11-26T21:45:02.350787-03:00",
-      "topico": "SQL - Cláusula HAVING",
-      "resumo_explicacao": "O tutor explicou que a cláusula HAVING filtra grupos depois da agregação, diferindo de WHERE.",
-      "exercicios": [
-        {
-          "enunciado": "Qual cláusula filtra grupos depois da agregação? (a) WHERE (b) HAVING (c) ORDER BY",
-          "tipo": "objetiva",
-          "resposta_formando": "(b)",
-          "correto": true,
-          "feedback": "HAVING filtra grupos após a agregação."
-        }
-      ],
-      "desempenho": 1.0
-    },
-    {
-      "data": "2026-11-26T21:45:02.350787-03:00",
-      "topico": "Django - Makemigrations",
-      "resumo_explicacao": "O tutor descreveu que makemigrations cria arquivos de migração a partir das alterações nos modelos, sem alterá-lo.",
-      "exercicios": [
-        {
-          "enunciado": "Para que serve o comando python manage.py makemigrations?",
-          "tipo": "discursiva",
-          "resposta_formando": "Para aplicar as mudanças no banco de dados.",
+          "resposta_formando": "def test_soma():\n    assert soma(2, 3) == 5\n    assert soma(-1, 1) == 0.",
           "correto": false,
-          "feedback": "Makemigrations gera arquivos de migração; não as aplica. Para aplicar, usa‑se migrate."
+          "feedback": "Sua resposta está quase correta. Você precisa separar os testes em funções diferentes para melhorar a legibilidade e a manutenção. Aqui está a versão correta:\n\n```python\n\ndef test_soma_positivo():\n    assert soma(2, 3) == 5\n\ndef test_soma_negativo():\n    assert soma(-1, 1) == 0\n```"
+        },
+        {
+          "enunciado": "Para que serve o comando `python manage.py makemigrations`?",
+          "tipo": "discursiva",
+          "resposta_formando": "Para aplicar as mudanças diretamente no banco de dados.",
+          "correto": false,
+          "feedback": "Sua resposta está incorreta. O comando `python manage.py makemigrations` gera um arquivo de migração que registra as alterações na estrutura do banco de dados, preparando-as para serem aplicadas com `python manage.py migrate`."
         }
       ],
       "desempenho": 0.0
     }
   ],
   "habilidades_adquiridas": [],
-  "ajustes_plano": []
+  "ajustes_plano": [
+    "Ajuste no plano de estudos: os tópicos de SQL Intermediário e Django Intermediário foram removidos, pois não foram necessários nesta sessão.",
+    "Inclusão de um projeto prático: Sistema de Cadastro de Usuários, com validações básicas e testes automatizados."
+  ]
 }

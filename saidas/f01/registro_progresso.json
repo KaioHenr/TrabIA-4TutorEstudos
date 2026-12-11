@@ -2,58 +2,35 @@
   "cabecalho": {
     "versao_contrato": "1.0",
     "modulo": "tutor_estudos",
-    "gerado_em": "2026-11-26T21:22:47.787844-03:00",
+    "gerado_em": "2026-12-11T02:13:43.788346-03:00",
     "id_formando": "f01"
   },
   "sessoes": [
     {
-      "data": "2026-11-26T21:22:47.787766-03:00",
-      "topico": "Modelagem dimensional no Power BI",
-      "resumo_explicacao": "Introdução ao modelo dimensional, conceitos de tabelas fato e dimensão, e estudo da cardinalidade entre fato e dimensão.",
+      "data": "2026-12-11T02:13:43.788294-03:00",
+      "topico": "Instalação e Importação de Dados no Power BI Desktop",
+      "resumo_explicacao": "Aulas e exercícios sobre a instalação do Power BI Desktop e a importação de dados de uma planilha Excel, incluindo a preparação dos dados para visualização.",
       "exercicios": [
         {
-          "enunciado": "O que é uma tabela fato num modelo dimensional?",
+          "enunciado": "Instalação do Power BI Desktop",
           "tipo": "discursiva",
-          "resposta_formando": "É a tabela que registra os eventos do negócio, como vendas, com medidas numéricas e chaves para as dimensões.",
+          "resposta_formando": "Instalação Baixei e instalei o Power BI Desktop pelo site oficial da Microsoft. A captura de tela está em anexo.",
           "correto": true,
-          "feedback": "Resposta correta. A tabela fato realmente armazena os eventos de negócio com métricas quantitativas e chaves que referenciam as dimensões."
+          "feedback": "Você seguiu os passos corretamente e instalou o Power BI Desktop. Parabéns!"
         },
         {
-          "enunciado": "Qual a cardinalidade entre as tabelas Produto (dimensão) e Vendas (fato)? (a) um para um (b) um para muitos (c) muitos para muitos",
-          "tipo": "objetiva",
-          "resposta_formando": "(c)",
-          "correto": false,
-          "feedback": "Resposta incorreta. A cardinalidade correta é (b) um para muitos: cada produto pode aparecer em várias linhas de vendas, mas cada linha de venda referencia apenas um produto."
-        }
-      ],
-      "desempenho": 0.5
-    },
-    {
-      "data": "2026-11-26T21:22:47.787766-03:00",
-      "topico": "Medidas DAX no Power BI",
-      "resumo_explicacao": "Apresentação de funções DAX para criação de métricas, foco na medida de ticket médio.",
-      "exercicios": [
-        {
-          "enunciado": "Escreva uma medida DAX para o ticket médio, dividindo o faturamento (soma de Vendas[Valor]) pelo número de pedidos distintos (Vendas[IdPedido]).",
-          "tipo": "codigo",
-          "resposta_formando": "Ticket Médio = DIVIDE(SUM(Vendas[Valor]), DISTINCTCOUNT(Vendas[IdPedido]))",
-          "correto": true,
-          "feedback": "Medida correta. A função DIVIDE garante tratamento de divisão por zero e a combinação de SUM e DISTINCTCOUNT está adequada."
-        }
-      ],
-      "desempenho": 1.0
-    },
-    {
-      "data": "2026-11-26T21:22:47.787766-03:00",
-      "topico": "Introdução ao Apache Airflow",
-      "resumo_explicacao": "Conceitos básicos do Airflow, arquitetura e componentes principais.",
-      "exercicios": [
-        {
-          "enunciado": "O que é uma DAG no Airflow?",
+          "enunciado": "Importação de dados de uma planilha Excel",
           "tipo": "discursiva",
-          "resposta_formando": "É um grafo acíclico dirigido que define as tarefas de um fluxo e as dependências entre elas, com o agendamento de execução.",
+          "resposta_formando": "Importação de dados Obter dados → Excel → selecionei o arquivo de vendas → No Navegador marquei a planilha → Transformar Dados → No Power Query alterei os tipos de dados (data → tipo Data, vendas → Número Decimal) → Fechar e Aplicar.",
           "correto": true,
-          "feedback": "Resposta correta. Uma DAG (Directed Acyclic Graph) representa o conjunto de tarefas e suas dependências, permitindo o agendamento no Airflow."
+          "feedback": "Você importou os dados do Excel e realizou as transformações necessárias. É importante manter os tipos de dados corretos para evitar erros no Power BI."
+        },
+        {
+          "enunciado": "Primeira visualização: Gráfico de barras empilhadas",
+          "tipo": "discursiva",
+          "resposta_formando": "No modo Relatório selecionei \"Gráfico de barras empilhadas\", arrastei o campo Mês para o eixo X e o campo Vendas para o eixo Y, título definido como \"Evolução das vendas mensais\". Salvei como dashboard_vendas.pbix.",
+          "correto": true,
+          "feedback": "Você criou uma visualização simples e a formatou adequadamente. Isso é um excelente começo!"
         }
       ],
       "desempenho": 1.0
@@ -61,32 +38,15 @@
   ],
   "habilidades_adquiridas": [
     {
-      "nome": "Modelagem dimensional",
-      "categoria": "tecnica",
-      "nivel": "basico",
+      "nome": "Power BI",
+      "categoria": "ferramenta",
+      "nivel": "intermediario",
       "evidencias": [
-        "Exercício 1 – definição correta de tabela fato"
-      ]
-    },
-    {
-      "nome": "DAX - medida de ticket médio",
-      "categoria": "tecnica",
-      "nivel": "basico",
-      "evidencias": [
-        "Exercício 3 – medida DAX implementada corretamente"
-      ]
-    },
-    {
-      "nome": "Conceitos de DAG no Apache Airflow",
-      "categoria": "tecnica",
-      "nivel": "basico",
-      "evidencias": [
-        "Exercício 4 – definição correta de DAG"
+        "Criação de visualizações básicas e importação de dados no Power BI Desktop"
       ]
     }
   ],
   "ajustes_plano": [
-    "Revisão da seção de cardinalidade entre tabelas fato e dimensão, adicionando explicação detalhada e exercício extra.",
-    "Inserido módulo introdutório de Apache Airflow no plano de estudos."
+    "Adicionado exercícios de criação de visualizações interativas e medidas com DAX para aprimorar as habilidades do formando em Power BI."
   ]
 }
