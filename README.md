@@ -10,7 +10,7 @@ Recebe `Lacunas` + `Curriculo`, conduz a tutoria com um **Time Agno** (`Planejad
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `src/tutor_estudos/config.py` | Lê variáveis de ambiente e `.env` (`MODELO_LLM`, `BANCO_SQLITE`, `PORTA`, `TIMEOUT_SANDBOX`, `AGNO_TELEMETRY`). |
+| `src/tutor_estudos/config.py` | Lê variáveis de ambiente e `.env` (`MODELO_LLM`, `BANCO_SQLITE`, `PORTA`, `TIMEOUT_SANDBOX`, `AGNO_TELEMETRY`, `USUARIO_AGENTOS`). |
 | `src/tutor_estudos/modelos.py` | Schemas Pydantic das rotas `/contrato/*`, avaliação de exercícios e rascunhos de extração. |
 | `src/tutor_estudos/sandbox.py` | Execução isolada de Python (`assert` e funções `def test_*()`, bloqueio AST de rede/sistema, timeout) e SQL somente leitura em SQLite em memória. |
 | `src/tutor_estudos/fidelidade.py` | Verificação determinística de fidelidade (habilidades só das lacunas, cobertura de prioridade alta, pré-requisitos sem ciclo, evidência obrigatória em habilidades adquiridas). |
@@ -20,7 +20,7 @@ Recebe `Lacunas` + `Curriculo`, conduz a tutoria com um **Time Agno** (`Planejad
 | `src/tutor_estudos/cli.py` | Comandos `conversar` (nova sessão ou retomada com `--sessao`), `servir` e `simular` (sessões roteirizadas). |
 | `tests/` | Testes automatizados offline com `ModeloRoteirizado` (sem rede nem modelo de linguagem). |
 | `casos_teste/` | Casos de teste com resultado esperado, roteiros dos formandos e script de avaliação. |
-| `saidas/fXX/` | Saídas geradas com as entradas do kit (`plano_estudos.json`, `registro_progresso.json`, `transcricao.md`). |
+| `saidas/fXX/` | Saídas geradas com as entradas do kit (`plano_estudos.json`, `registro_progresso.json`), em 10/12/2026 com `ollama:qwen2.5:7b`. Os arquivos `transcricao.md` são das sessões roteirizadas de 26/11/2026 (Groq) e não correspondem às saídas atuais. |
 | `relatorio/` | Relatório em Typst (modelo do kit) e anotações de falhas. |
 
 ## Funcionalidades (caderno do módulo 4)
@@ -36,7 +36,14 @@ Recebe `Lacunas` + `Curriculo`, conduz a tutoria com um **Time Agno** (`Planejad
 
 ## Instalação
 
-Requer Python 3.10 ou superior. Com o kit na pasta vizinha `../kit-ecossistema`:
+Requer Python 3.10 ou superior. Com o kit na pasta vizinha `../kit-ecossistema`, o script `preparar_ambiente.py` prepara tudo (ambiente virtual, dependências, `.env`, conferência da chave e testes):
+
+```bash
+python preparar_ambiente.py                        # ou: python preparar_ambiente.py --kit C:/caminho/do/kit
+python preparar_ambiente.py --ollama               # também instala e prepara um modelo local (Ollama), sem chave
+```
+
+Ou, manualmente:
 
 ```bash
 python -m venv .venv
@@ -49,7 +56,7 @@ pip install -e ".[groq,ollama,anthropic,testes]"
 
 Copie `.env.exemplo` para `.env` e escolha o provedor em `MODELO_LLM` (formato `provedor:modelo`):
 
-- **Groq (camada gratuita):** `MODELO_LLM=groq:llama-3.3-70b-versatile` e `GROQ_API_KEY=...`.
+- **Groq (camada gratuita):** `MODELO_LLM=groq:openai/gpt-oss-120b` e `GROQ_API_KEY=...` (o `llama-3.3-70b-versatile` foi retirado do Groq).
 - **Ollama (local, gratuito):** `MODELO_LLM=ollama:qwen2.5:7b` (com o Ollama em execução).
 - **Anthropic:** `MODELO_LLM=anthropic:claude-sonnet-4-5` e `ANTHROPIC_API_KEY=...`.
 
@@ -101,5 +108,6 @@ Detalhes em [`casos_teste/README.md`](casos_teste/README.md).
 ## Limitações conhecidas
 
 - Exercícios de linguagens sem runtime na sandbox (como medidas DAX do Power BI) são corrigidos conceitualmente pelo agente avaliador, sem execução.
-- Modelos locais muito pequenos (como `llama3.2` 3B) apresentam instabilidade em *tool calling* dentro do `Team` (alucinação de chamada de ferramenta e repetição no histórico) e exigem novas tentativas na extração estruturada; recomenda-se um modelo com suporte robusto a ferramentas (Groq 70B, `qwen2.5:7b` ou Claude). As falhas observadas estão em `relatorio/anotacoes_falhas.md`.
+- Modelos locais muito pequenos (como `llama3.2` 3B) apresentam instabilidade em *tool calling* dentro do `Team` (alucinação de chamada de ferramenta e repetição no histórico) e exigem novas tentativas na extração estruturada; recomenda-se um modelo com suporte robusto a ferramentas (Groq `openai/gpt-oss-120b`, `qwen2.5:7b` ou Claude).
+- Erros do provedor (modelo inexistente, cota esgotada) interrompem a execução com uma mensagem clara (código de saída 4 na linha de comando, HTTP 502 na API), em vez de virarem resposta do tutor. As falhas observadas estão em `relatorio/anotacoes_falhas.md`.
 - As datas das sessões no `RegistroProgresso` são as do momento em que o resultado é gerado.
