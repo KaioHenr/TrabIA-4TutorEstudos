@@ -67,7 +67,7 @@ No servidor `AgentOS` (`servidor.py`), foram acopladas as duas rotas exigidas pa
 - `POST /contrato/iniciar`: recebe `{"lacunas": ..., "curriculo": ...}`, inicializa `session_state` no SQLite e retorna `{"id_sessao": ..., "mensagem": ...}` com o diagnóstico inicial;
 - `GET /contrato/resultado/{id_sessao}`: aciona a extração verificada sobre o histórico persistido e retorna `{"plano_estudos": ..., "registro_progresso": ...}` (ou HTTP 404 para sessão inexistente e HTTP 422 com a lista de problemas se a verificação de fidelidade falhar).
 
-Na linha de comando (`cli.py`), o comando `conversar` suporta tanto o início de sessão (`--entrada`) quanto a retomada real a partir do SQLite (`--sessao <ID>`), gravando os dois JSONs ao receber `/fim`, enquanto `servir` expõe o AgentOS na porta configurada. A conformidade estrutural e de rotas é assegurada por uma suíte offline de 17 testes em `pytest` (utilizando `ModeloRoteirizado` sem dependência de rede) e pela verificação oficial das saídas geradas após duas sessões interativas reais para cada formando do kit (@tab-contrato).
+Na linha de comando (`cli.py`), o comando `conversar` suporta tanto o início de sessão (`--entrada`) quanto a retomada real a partir do SQLite (`--sessao <ID>`), gravando os dois JSONs ao receber `/fim`, enquanto `servir` expõe o AgentOS na porta configurada. A conformidade estrutural e de rotas é assegurada por uma suíte offline de 25 testes em `pytest` (utilizando `ModeloRoteirizado` sem dependência de rede) e pela verificação oficial das saídas geradas após duas sessões interativas reais para cada formando do kit (@tab-contrato).
 
 #figure(
   kind: table,
@@ -152,7 +152,7 @@ Ao longo do desenvolvimento e da avaliação experimental, todas as falhas obser
 
 O grupo utilizou os assistentes de IA *Claude Code* e *Google Antigravity* como apoio de engenharia de software ao longo do projeto. As ferramentas auxiliaram na adaptação inicial da arquitetura a partir do `modulo_exemplo` do kit, na implementação da análise AST da sandbox e dos testes unitários com `ModeloRoteirizado`, no diagnóstico de problemas de integração local (como o truncamento de `num_ctx` no Ollama, o parâmetro `db` do `AgentOS` e o bloqueio de binários `.pyd` do SQLAlchemy por política de Controle de Aplicativo do Windows) e na revisão editorial da documentação em Typst.
 
-Todo artefato sugerido por IA passou por verificação rigorosa antes de ser aceito: execução da suíte de 17 testes automatizados offline (`pytest`), bateria experimental de 36 casos com gabarito prévio (`executar_casos.py`), validação oficial com `carreira-validar`, `carreira-verificar` e `carreira-checar-entrega` nos três formandos do kit, inspeção manual das saídas JSON e revisão coletiva do código pelos cinco integrantes para garantir domínio integral da implementação.
+Todo artefato sugerido por IA passou por verificação rigorosa antes de ser aceito: execução da suíte de 25 testes automatizados offline (`pytest`), bateria experimental de 36 casos com gabarito prévio (`executar_casos.py`), validação oficial com `carreira-validar`, `carreira-verificar` e `carreira-checar-entrega` nos três formandos do kit, inspeção manual das saídas JSON e revisão coletiva do código pelos cinco integrantes para garantir domínio integral da implementação.
 
 = Conclusão
 
