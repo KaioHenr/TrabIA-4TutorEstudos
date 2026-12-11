@@ -8,6 +8,7 @@ from typing import Callable, Optional, TypeVar, Union
 from agno.agent import Agent
 from agno.db.sqlite import SqliteDb
 from agno.models.base import Model
+from agno.run.base import RunStatus
 from agno.team import Team
 from pydantic import ValidationError
 
@@ -47,6 +48,20 @@ class ErroFidelidade(RuntimeError):
 
 class SessaoInexistente(KeyError):
     pass
+
+
+class ErroModelo(RuntimeError):
+    """O provedor do modelo devolveu erro (modelo inexistente, chave inválida, limite esgotado...)."""
+
+
+def _checar(saida):
+    """Interrompe em vez de tratar a mensagem de erro do provedor como se fosse resposta do tutor."""
+    status = getattr(saida, "status", None)
+    if status == RunStatus.error:
+        raise ErroModelo(str(saida.content))
+    if status == RunStatus.cancelled:
+        raise ErroModelo("execução cancelada antes de o modelo responder")
+    return saida
 
 
 def _contexto(lacunas: Lacunas, curriculo: Curriculo) -> str:
@@ -422,7 +437,7 @@ class ServicoTutor:
                 if not problemas
                 else prompt + "\n\nCorrija obrigatoriamente estes problemas da tentativa anterior:\n- " + "\n- ".join(problemas)
             )
-            bruto = agente.run(entrada).content
+            bruto = _checar(agente.run(entrada)).content
             try:
                 rascunho = bruto if isinstance(bruto, modelo_cls) else modelo_cls.model_validate_json(str(bruto))
             except ValidationError as e:
@@ -441,19 +456,19 @@ class ServicoTutor:
             "lacunas": lacunas.model_dump(mode="json"),
             "curriculo": curriculo.model_dump(mode="json"),
         }
-        saida = self.time.run(
+        saida = _checar(self.time.run(
             "Apresente-se brevemente como Tutor de Estudos, liste as lacunas encontradas para o formando, "
             "pergunte quantas horas por semana ele tem disponíveis e faça 2 perguntas rápidas de diagnóstico "
             "para confirmar o nível atual dele.",
             session_id=id_sessao,
             session_state=estado,
             user_id=self.usuario_agentos,
-        )
+        ))
         return id_sessao, str(saida.content)
 
     def conversar(self, id_sessao: str, mensagem: str) -> str:
         self._estado(id_sessao)
-        saida = self.time.run(mensagem, session_id=id_sessao, user_id=self.usuario_agentos)
+        saida = _checar(self.time.run(mensagem, session_id=id_sessao, user_id=self.usuario_agentos))
         return str(saida.content)
 
     def _estado(self, id_sessao: str) -> dict:
@@ -559,7 +574,7 @@ class ServicoTutor:
             f"Enunciado: {enunciado}\n"
             f"Resposta do formando:\n{resposta_formando}\n"
         )
-        bruto = self.corretor_estruturado.run(prompt).content
+        bruto = _checar(self.corretor_estruturado.run(prompt)).content
         aval = bruto if isinstance(bruto, AvaliacaoExercicio) else AvaliacaoExercicio.model_validate_json(str(bruto))
         return Exercicio(
             enunciado=enunciado,

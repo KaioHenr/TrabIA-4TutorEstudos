@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from carreira_contratos import Curriculo, Lacunas, identificar, ler_json, salvar
 
 from .config import ErroConfiguracao, carregar_configuracao
-from .servico import ErroFidelidade, ServicoTutor, SessaoInexistente
+from .servico import ErroFidelidade, ErroModelo, ServicoTutor, SessaoInexistente
 
 
 def ler_entradas(arquivos: list[Path]) -> tuple[Lacunas, Curriculo]:
@@ -177,6 +177,13 @@ def main(argv=None) -> int:
     except (ErroConfiguracao, SessaoInexistente, ValueError, ValidationError, OSError) as e:
         print(f"Erro: {e}", file=sys.stderr)
         return 2
+    except ErroModelo as e:
+        print(
+            f"Erro do provedor do modelo de linguagem: {e}\n"
+            "Confira MODELO_LLM e a chave no .env (rode: python preparar_ambiente.py).",
+            file=sys.stderr,
+        )
+        return 4
     except ErroFidelidade as e:
         print(
             "Erro: a saída extraída não passou na verificação de fidelidade:\n- " + "\n- ".join(e.problemas),

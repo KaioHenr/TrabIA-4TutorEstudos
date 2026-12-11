@@ -4,7 +4,7 @@ from agno.os import AgentOS
 from fastapi import FastAPI, HTTPException
 
 from .modelos import EntradaContrato, SaidaContrato, SessaoIniciada
-from .servico import ErroFidelidade, ServicoTutor, SessaoInexistente
+from .servico import ErroFidelidade, ErroModelo, ServicoTutor, SessaoInexistente
 
 
 def criar_agent_os(servico: ServicoTutor, telemetria: bool = False) -> AgentOS:
@@ -12,7 +12,10 @@ def criar_agent_os(servico: ServicoTutor, telemetria: bool = False) -> AgentOS:
 
     @base.post("/contrato/iniciar", response_model=SessaoIniciada, tags=["Contrato"])
     def iniciar(entrada: EntradaContrato) -> SessaoIniciada:
-        id_sessao, mensagem = servico.iniciar(entrada.lacunas, entrada.curriculo)
+        try:
+            id_sessao, mensagem = servico.iniciar(entrada.lacunas, entrada.curriculo)
+        except ErroModelo as e:
+            raise HTTPException(status_code=502, detail={"erro": "modelo", "mensagem": str(e)})
         return SessaoIniciada(id_sessao=id_sessao, mensagem=mensagem)
 
     @base.get("/contrato/resultado/{id_sessao}", response_model=SaidaContrato, tags=["Contrato"])
@@ -24,6 +27,8 @@ def criar_agent_os(servico: ServicoTutor, telemetria: bool = False) -> AgentOS:
                 status_code=404,
                 detail="Sessão não encontrada ou não iniciada por /contrato/iniciar.",
             )
+        except ErroModelo as e:
+            raise HTTPException(status_code=502, detail={"erro": "modelo", "mensagem": str(e)})
         except ErroFidelidade as e:
             raise HTTPException(
                 status_code=422,
